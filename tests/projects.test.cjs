@@ -81,7 +81,7 @@ function change(id, value, event) {
 beforeEach(() => {
     setReadyState('complete');
     const index = readFileSync(join(__dirname, '../index.html'), 'utf8');
-    document.body.innerHTML = index.slice(index.indexOf('<!-- Projects section-->'));
+    document.body.innerHTML = index.slice(index.indexOf('<section '));
     globalThis.formatNumber = jest.fn(value => `#${value}`);
     globalThis.rankingSorter = jest.fn(() => (left, right) => right.stargazers_count - left.stargazers_count);
     jest.spyOn(console, 'error').mockImplementation(() => {});
