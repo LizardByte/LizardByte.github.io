@@ -68,7 +68,7 @@
                 <div class="store-product-actions">
                     {% for offer in product.offers %}
                         <a
-                            class="btn btn-primary"
+                            class="button button-primary"
                             href="{{ offer.url }}"
                             {% if offer.external %}
                                 target="_blank"
@@ -77,13 +77,13 @@
                         >
                             {% if offer.icon %}<i data-lucide="{{ offer.icon }}" aria-hidden="true"></i>{% endif %}
                             {{ offer.label }}
-                            <span class="visually-hidden">
+                            <span class="jackal-visually-hidden">
                                 for {{ product.name }}{% if offer.store %} from {{ offer.store }}{% endif %}
                             </span>
                         </a>
                     {% endfor %}
                     {% if product.details %}
-                        <a class="btn btn-outline-theme" href="{{ product.details.url }}">
+                        <a class="button button-outline" href="{{ product.details.url }}">
                             {{ product.details.label }}
                             <i data-lucide="arrow-right" aria-hidden="true"></i>
                         </a>
@@ -104,99 +104,8 @@
 
     {% if product.screenshots %}
         <section class="store-product-gallery" aria-labelledby="{{ product.id }}-screenshots">
-            <div class="store-product-gallery-heading">
-                <span class="store-product-category">Gallery</span>
-                <h4 id="{{ product.id }}-screenshots">Screenshots</h4>
-            </div>
-            <div class="store-screenshot-grid">
-                {% for screenshot in product.screenshots %}
-                    <button
-                        class="store-screenshot-thumbnail"
-                        type="button"
-                        data-bs-toggle="modal"
-                        data-bs-target="#{{ product.id }}-gallery"
-                        data-store-slide="{{ forloop.index0 }}"
-                        aria-label="View screenshot {{ forloop.index }} of {{ product.screenshots.size }}: {{ screenshot.alt | escape }}"
-                    >
-                        <img
-                            class="crowdin-ignore"
-                            src="{{ screenshot.src }}"
-                            alt=""
-                            loading="lazy"
-                        >
-                        <span class="store-screenshot-expand" aria-hidden="true">
-                            <i data-lucide="expand" aria-hidden="true"></i>
-                        </span>
-                    </button>
-                {% endfor %}
-            </div>
+            <h4 id="{{ product.id }}-screenshots">Screenshots</h4>
+            {% include jackal/carousel.html items=product.screenshots label=product.name %}
         </section>
     {% endif %}
 </article>
-
-{% if product.screenshots %}
-    <div
-        class="modal fade store-gallery-modal"
-        id="{{ product.id }}-gallery"
-        tabindex="-1"
-        aria-labelledby="{{ product.id }}-gallery-title"
-        aria-hidden="true"
-    >
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5" id="{{ product.id }}-gallery-title">
-                        {{ product.name }} screenshots
-                    </h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div
-                        class="carousel slide store-gallery-carousel"
-                        id="{{ product.id }}-carousel"
-                        data-bs-interval="false"
-                        data-bs-keyboard="true"
-                        tabindex="-1"
-                        aria-label="{{ product.name | escape }} screenshot viewer"
-                    >
-                        <div class="carousel-inner">
-                            {% for screenshot in product.screenshots %}
-                                <figure class="carousel-item{% if forloop.first %} active{% endif %}">
-                                    <img
-                                        class="store-gallery-image crowdin-ignore"
-                                        src="{{ screenshot.src }}"
-                                        alt="{{ screenshot.alt | escape }}"
-                                    >
-                                    {% if screenshot.caption %}
-                                        <figcaption class="store-gallery-caption">{{ screenshot.caption }}</figcaption>
-                                    {% endif %}
-                                </figure>
-                            {% endfor %}
-                        </div>
-
-                        {% if product.screenshots.size > 1 %}
-                            <button
-                                class="carousel-control-prev"
-                                type="button"
-                                data-bs-target="#{{ product.id }}-carousel"
-                                data-bs-slide="prev"
-                            >
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous screenshot</span>
-                            </button>
-                            <button
-                                class="carousel-control-next"
-                                type="button"
-                                data-bs-target="#{{ product.id }}-carousel"
-                                data-bs-slide="next"
-                            >
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next screenshot</span>
-                            </button>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-{% endif %}

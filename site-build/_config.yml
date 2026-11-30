@@ -1,0 +1,173 @@
+---
+title: LizardByte
+description: Open-source software for self-hosted game streaming, media libraries, and development.
+url: https://app.lizardbyte.dev
+theme: jekyll-theme-jackal
+timezone: America/New_York
+permalink: /:year-:month-:day-:title/
+paginate: 5
+paginate_path: /blog/page:num/
+excerpt_length: 50
+rss-description: LizardByte
+future: true
+
+plugins:
+  - jekyll-paginate
+  - jekyll-redirect-from
+  - jekyll-sitemap
+
+include:
+  - .well-known
+exclude:
+  - Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - site-build
+  - coverage
+  - node_modules
+  - eslint.config.mjs
+  - renovate.json
+  - sonar-project.properties
+  - package.json
+  - package-lock.json
+  - scripts
+  - tests
+  - third-party
+
+defaults:
+  - scope:
+      path: ''
+      type: posts
+    values:
+      layout: post
+      comments: true
+  - scope:
+      path: _posts/releases
+      type: posts
+    values:
+      js:
+        - /assets/js/changelog-links.js
+
+jackal:
+  name: LizardByte
+  copyright: LizardByte
+  feed: /feed.xml
+  search: /search/
+  tags: /tags/
+  share: true
+  analytics: G-SSW90X5YZX
+  product:
+    logo: /assets/img/navbar-avatar.png
+    icon: /favicon.ico
+    navigation: menu
+    container: wide
+    brand_styles: /assets/css/lizardbyte-jackal.css
+  scripts:
+    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/crowdin.js
+    - /assets/js/crowdin-init.js
+    - https://cdn.jsdelivr.net/npm/lucide@1.84.0/dist/umd/lucide.min.js
+    - /assets/js/lucide-init.js
+    - /assets/js/jackal-tabs.js
+  nav:
+    - label: Donate
+      items:
+        - label: GitHub Sponsors
+          url: https://github.com/sponsors/LizardByte
+        - label: Patreon
+          url: https://patreon.com/LizardByte
+        - label: PayPal
+          url: https://www.paypal.com/paypalme/ReenigneArcher
+    - label: Store
+      url: /store/
+    - label: Resources
+      items:
+        - label: Blog
+          url: /blog/
+        - label: Community
+          url: https://github.com/orgs/LizardByte/discussions
+        - label: Discord
+          url: /discord/
+        - label: Docs
+          url: https://docs.lizardbyte.dev/
+        - label: GameDB
+          url: https://app.lizardbyte.dev/GameDB/
+        - label: GitHub
+          url: https://github.com/LizardByte
+        - label: Status
+          url: https://status.lizardbyte.dev/
+        - label: Support
+          url: /support/
+    - label: Tools
+      items:
+        - label: Gamepad Tester
+          url: /gamepad-tester/
+        - label: Mouse Tester
+          url: /mouse-tester/
+    - label: Downloads
+      items:
+        - label: Packages
+          url: https://app.lizardbyte.dev/packages/
+        - label: Homebrew
+          url: https://github.com/LizardByte/homebrew-homebrew
+        - label: Pacman
+          url: https://github.com/LizardByte/pacman-repo
+    - label: Development
+      items:
+        - label: Contributing
+          url: https://docs.lizardbyte.dev/latest/developers/contributing.html
+        - label: Dashboard
+          url: https://app.lizardbyte.dev/dashboard/
+        - label: Dev Status
+          url: https://status-dev.lizardbyte.dev/
+        - label: Roadmap
+          url: /roadmap/
+    - label: Search
+      url: /search/
+  footer:
+    - label: Privacy
+      url: /privacy/
+    - label: Terms
+      url: /terms/
+    - label: Licenses
+      url: /licenses/
+  social:
+    - label: RSS
+      icon: rss
+      url: /feed.xml
+    - label: Discord
+      icon: discord
+      url: https://discord.gg/d6MpcrbYQs
+    - label: Facebook
+      icon: facebook
+      url: https://www.facebook.com/LizardByteDev
+    - label: GitHub
+      icon: github
+      url: https://github.com/LizardByte
+    - label: Patreon
+      icon: patreon
+      url: https://patreon.com/LizardByte
+    - label: Reddit
+      icon: reddit
+      url: https://www.reddit.com/r/LizardByte/
+    - label: X
+      icon: x
+      url: https://x.com/LizardByteDev
+    - label: YouTube
+      icon: youtube
+      url: https://www.youtube.com/c/LizardByteDev
+
+giscus:
+  repository: LizardByte/community
+  repository-id: R_kgDOMzlnmw
+  category: Blog
+  category-id: DIC_kwDOMzlnm84CnN1j
+  mapping: pathname
+  strict: 1
+  reactions-enabled: 1
+  emit-metadata: 0
+  input-position: top
+  theme: preferred_color_scheme
+  lang: en
+  lazy-loading: true

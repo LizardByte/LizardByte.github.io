@@ -9,7 +9,7 @@ function applyLabelStyle(labelEl, color) {
 
 document.addEventListener('DOMContentLoaded', function() {
     const issuesList = document.getElementById('issues-container');
-    const issueModal = new bootstrap.Modal(document.getElementById('issueModal'));
+    const issueModal = document.getElementById('issueModal');
     const issueModalBody = document.getElementById('issueModalBody');
     const issueModalLabel = document.getElementById('issueModalLabel');
     const viewOnGithubBtn = document.getElementById('viewOnGithub');
@@ -56,9 +56,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Issue title
                 const titleEl = document.createElement('h5');
                 titleEl.className = 'card-title mb-3 fw-bolder crowdin-ignore';
-                const titleText = document.createElement('span');
+                const titleText = document.createElement('button');
+                titleText.type = 'button';
                 titleText.textContent = issue.title;
-                titleText.className = 'text-decoration-none';
+                titleText.className = 'roadmap-card-title';
                 titleEl.appendChild(titleText);
 
                 // Issue metadata
@@ -208,6 +209,6 @@ document.addEventListener('DOMContentLoaded', function() {
         issueModalBody.appendChild(modalContent);
 
         // Show modal
-        issueModal.show();
+        issueModal.showModal();
     }
 });

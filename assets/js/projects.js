@@ -157,7 +157,7 @@ function loadCommitActivity(repo, card_footer) {
 
 function createRepoDataRow(repo, card_footer) {
     let repo_data_row = document.createElement("div")
-    repo_data_row.className = "d-flex align-items-center"
+    repo_data_row.className = "project-card-links"
     card_footer.appendChild(repo_data_row)
 
     let github_link = document.createElement("a")
@@ -166,9 +166,7 @@ function createRepoDataRow(repo, card_footer) {
     github_link.target = "_blank"
     repo_data_row.appendChild(github_link)
 
-    let github_link_image = document.createElement("i")
-    github_link_image.className = "fa-fw fa-brands fa-github"
-    github_link.prepend(github_link_image)
+    github_link.textContent = "GitHub"
 
     let star_link = document.createElement("a")
     star_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
@@ -177,9 +175,8 @@ function createRepoDataRow(repo, card_footer) {
     star_link.textContent = globalThis.formatNumber(repo['stargazers_count'])
     repo_data_row.appendChild(star_link)
 
-    let star_link_image = document.createElement("i")
-    star_link_image.className = "fa-fw fa-solid fa-star"
-    star_link.prepend(star_link_image)
+    star_link.prepend("★ ")
+    star_link.setAttribute("aria-label", "Star history")
 
     let fork_link = document.createElement("a")
     fork_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
@@ -188,9 +185,8 @@ function createRepoDataRow(repo, card_footer) {
     fork_link.textContent = globalThis.formatNumber(repo['forks'])
     repo_data_row.appendChild(fork_link)
 
-    let fork_link_image = document.createElement("i")
-    fork_link_image.className = "fa-fw fa-solid fa-code-fork"
-    fork_link.prepend(fork_link_image)
+    fork_link.append(" forks")
+    fork_link.setAttribute("aria-label", "View forks")
 
     return repo_data_row
 }

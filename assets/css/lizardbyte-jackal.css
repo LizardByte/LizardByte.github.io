@@ -1,0 +1,88 @@
+:root {
+  --jackal-accent: light-dark(#22632a, #91df92);
+  --jackal-accent-soft: light-dark(#e1f0df, #203923);
+  --link-col: var(--jackal-accent);
+  --navbar-col: var(--jackal-surface);
+  --navbar-border-col: var(--jackal-border);
+  --footer-col: var(--jackal-muted-surface);
+  --footer-text-col: var(--jackal-muted);
+  --text-col: var(--jackal-ink);
+}
+
+.project-filters,
+.project-grid,
+#issues-container {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.project-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.project-grid,
+#issues-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.project-filters :is(select, input) {
+  display: block;
+  width: 100%;
+  padding: .6rem .8rem;
+  border: 1px solid var(--jackal-border);
+  border-radius: .6rem;
+  color: var(--jackal-ink);
+  background: var(--jackal-surface);
+  font: inherit;
+}
+#project-status { color: var(--jackal-muted); }
+#archived-projects-link.disabled { pointer-events: none; opacity: .55; }
+
+:is(.project-grid, #issues-container) .card {
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--jackal-border);
+  border-radius: 1rem;
+  background: var(--jackal-surface);
+}
+:is(.project-grid, #issues-container) .card-body { padding: 1rem; }
+:is(.project-grid, #issues-container) .card-footer { padding: 0 1rem 1rem; }
+.project-grid .card-img-top { display: block; width: 100%; }
+.project-grid .card-title { margin-block: 0 .4rem; }
+.project-grid .language-logo { width: 1.2rem; height: 1.2rem; margin: .25rem; }
+.project-grid .readthedocs-icon { width: 1.25rem; height: 1.25rem; }
+.project-grid .commit-activity-graph { display: flex; min-height: 1.6rem; align-items: end; gap: .15rem; }
+.project-grid .commit-activity-graph span,
+.project-grid .commit-activity-graph div { flex: 1; }
+.project-grid .commit-bar-empty { background: var(--jackal-muted-surface); }
+.project-grid .commit-bar-active { background: var(--jackal-accent); }
+.project-grid .nav-link { margin-inline-end: .6rem; }
+.project-organization { display: block; color: var(--jackal-muted); font-size: .875rem; }
+
+.jackal-main .text-muted { color: var(--jackal-muted); }
+.jackal-main .list-unstyled { list-style: none; padding-inline: 0; }
+.jackal-main .text-center { text-align: center; }
+.jackal-main .badge { display: inline-block; border-radius: .3rem; padding: .15rem .4rem; margin: .15rem; font-size: .8rem; }
+.jackal-main [data-lucide], .jackal-main .lucide { width: 1em; height: 1em; vertical-align: -.1em; }
+.jackal-main dialog {
+  max-width: min(50rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--jackal-border);
+  border-radius: 1rem;
+  background: var(--jackal-surface);
+  color: var(--jackal-ink);
+}
+.jackal-main dialog::backdrop { background: #0009; }
+.jackal-dialog-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+.tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tabs [role="tab"] {
+  border: 1px solid var(--jackal-border);
+  border-radius: .5rem;
+  background: var(--jackal-surface);
+  color: inherit;
+  padding: .4rem .75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.tabs [aria-selected="true"] { background: var(--jackal-accent-soft); color: var(--jackal-accent); }
+
+.project-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.project-card-links .nav-link { margin: 0; }
+.roadmap-card-title { background: none; border: 0; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
+.roadmap-card-title:hover { text-decoration: underline; }

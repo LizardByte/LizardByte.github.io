@@ -62,6 +62,21 @@ fi
 project_dir="."
 theme_dir="."
 
+# The main site has its own bundle. Subprojects still use the shared legacy bundle below.
+if [[ "${READTHEDOCS_PROJECT}" == "lizardbyte-gh-pages-main" && -f site-build/Gemfile ]]; then
+  source_dir="$PWD"
+  output_dir="${READTHEDOCS_OUTPUT}html"
+  preview_config="$(mktemp)"
+  trap 'rm -f -- "$preview_config"' EXIT
+  printf 'baseurl: "/%s"\n' "${READTHEDOCS_VERSION}" > "$preview_config"
+
+  cd site-build
+  bundle install
+  bundle exec jekyll build --source "$source_dir" \
+    --config "_config.yml,_preview.yml,$preview_config" --destination "$output_dir"
+  exit 0
+fi
+
 # if not the theme project then we need to clone the theme with submodules
 sub_project="false"
 if [[ "${READTHEDOCS_PROJECT}" != "lizardbyte-gh-pages-main" ]]; then
