@@ -14,7 +14,3 @@ build:
     build:
       html:
         - "./scripts/readthedocs_build.sh"
-
-submodules:
-  include: all
-  recursive: true

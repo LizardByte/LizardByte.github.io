@@ -19,9 +19,6 @@ plugins:
 include:
   - .well-known
 exclude:
-  - Dockerfile
-  - Gemfile
-  - Gemfile.lock
   - LICENSE
   - README.md
   - coverage
@@ -33,7 +30,6 @@ exclude:
   - package-lock.json
   - scripts
   - tests
-  - third-party
 
 defaults:
   - scope:
