@@ -1,5 +1,5 @@
 function getGamepadColorScheme() {
-    return document.documentElement.dataset.bsTheme === 'dark' ? 'White' : 'Black';
+    return document.documentElement.dataset.theme === 'dark' ? 'White' : 'Black';
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Watch for theme changes to update button images
     const themeObserver = new MutationObserver(function(mutations) {
         mutations.forEach(function(mutation) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'data-bs-theme') {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
                 // Theme changed, reinitialize buttons with a new color scheme
                 if (activeGamepadIndex !== null) {
                     initGamepadButtons();
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Start observing theme changes on the document element
     themeObserver.observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ['data-bs-theme']
+        attributeFilter: ['data-theme']
     });
 
     // Setup gamepad event listeners

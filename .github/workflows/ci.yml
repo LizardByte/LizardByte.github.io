@@ -7,20 +7,48 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 concurrency:
-  group: "${{ github.workflow }}-${{ github.ref }}"
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  call-jekyll-build:
-    uses: ./.github/workflows/jekyll-build.yml
+  build:
+    name: Build with Jackal
+    uses: LizardByte/jackal/.github/workflows/jekyll-build.yml@138318a0865e808d02fb7e7efd28a21366d38409
     permissions:
       contents: read
-    secrets:
-      GH_BOT_EMAIL: ${{ secrets.GH_BOT_EMAIL }}
-      GH_BOT_TOKEN: ${{ secrets.GH_BOT_TOKEN }}
     with:
-      clean_gh_pages: true
-      gh_bot_name: ${{ vars.GH_BOT_NAME }}
-      target_branch: gh-pages
+      config_files: ${{ github.event_name == 'pull_request' && '_config_jackal.yml,_config_jackal_preview.yml' || '_config_jackal.yml' }}
+      upload_pages: true
+
+  preview:
+    name: Post the preview command
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id
+    needs: build
+    uses: LizardByte/jackal/.github/workflows/jekyll-preview-comment.yml@138318a0865e808d02fb7e7efd28a21366d38409
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: needs.build.outputs.pages_artifact != ''
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact }}

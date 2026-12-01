@@ -169,9 +169,9 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
         colorScheme: 'Black',
     });
     mutationCallback([
-        { attributeName: 'data-bs-theme', type: 'childList' },
+        { attributeName: 'data-theme', type: 'childList' },
         { attributeName: 'class', type: 'attributes' },
-        { attributeName: 'data-bs-theme', type: 'attributes' },
+        { attributeName: 'data-theme', type: 'attributes' },
     ]);
     document.getElementById('gamepad-selector').click();
     document.getElementById('vibrate-btn').click();
@@ -207,8 +207,8 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
     document.getElementById('axis-value-0').remove();
     animationCallbacks.get(nextAnimationId)();
 
-    document.documentElement.dataset.bsTheme = 'dark';
-    mutationCallback([{ attributeName: 'data-bs-theme', type: 'attributes' }]);
+    document.documentElement.dataset.theme = 'dark';
+    mutationCallback([{ attributeName: 'data-theme', type: 'attributes' }]);
     expect(harness.visualizer.setColorScheme).toHaveBeenCalledWith('White');
 
     for (const [inputId, outputId] of [
