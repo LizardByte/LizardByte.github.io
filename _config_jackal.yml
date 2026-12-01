@@ -19,9 +19,6 @@ plugins:
 include:
   - .well-known
 exclude:
-  - Dockerfile
-  - Gemfile
-  - Gemfile.lock
   - LICENSE
   - README.md
   - coverage
@@ -33,7 +30,6 @@ exclude:
   - package-lock.json
   - scripts
   - tests
-  - third-party
 
 defaults:
   - scope:
@@ -66,7 +62,7 @@ jackal:
   scripts:
     - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/crowdin.js
     - /assets/js/crowdin-init.js
-    - https://cdn.jsdelivr.net/npm/lucide@1.84.0/dist/umd/lucide.min.js
+    - https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js
     - /assets/js/lucide-init.js
     - /assets/js/jackal-tabs.js
   nav:

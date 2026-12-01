@@ -1,4 +1,0 @@
-[submodule "third-party/beautiful-jekyll"]
-	path = third-party/beautiful-jekyll
-	url = https://github.com/LizardByte/beautiful-jekyll-next.git
-	branch = master
