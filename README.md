@@ -21,8 +21,8 @@ This repo contains the source files for the [LizardByte](https://app.lizardbyte.
 The main site uses [Jackal](https://github.com/LizardByte/jackal) and is hosted on GitHub Pages. On a pull request, use
 the Docker command from the Jackal check's summary or preview comment to serve the exact rendered artifact.
 
-To build from source, install Ruby 4.0, run `bundle install` in `site-build/`, then run
-`bundle exec jekyll serve --source .. --config _config.yml,_preview.yml` from that directory.
+Use the [Jackal build instructions](https://github.com/LizardByte/jackal/blob/master/docs/build-and-preview.md)
+and pass the absolute path to `_config_jackal.yml` with `--config` for a local source build.
 
 ### Project discovery
 

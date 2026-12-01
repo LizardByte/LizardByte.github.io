@@ -24,7 +24,6 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
-  - site-build
   - coverage
   - node_modules
   - eslint.config.mjs
