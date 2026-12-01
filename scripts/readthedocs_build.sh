@@ -62,18 +62,31 @@ fi
 project_dir="."
 theme_dir="."
 
-# The main site has its own bundle. Subprojects still use the shared legacy bundle below.
-if [[ "${READTHEDOCS_PROJECT}" == "lizardbyte-gh-pages-main" && -f site-build/Gemfile ]]; then
+# Build the main-site preview with the same Jackal revision pinned in GitHub Actions.
+if [[ "${READTHEDOCS_PROJECT}" == "lizardbyte-gh-pages-main" && -f _config_jackal.yml ]]; then
   source_dir="$PWD"
   output_dir="${READTHEDOCS_OUTPUT}html"
-  preview_config="$(mktemp)"
-  trap 'rm -f -- "$preview_config"' EXIT
+  jackal_ref=$(sed -nE 's|^[[:space:]]+uses: LizardByte/jackal/\.github/workflows/jekyll-build\.yml@([0-9a-f]{40})([[:space:]].*)?$|\1|p' \
+    .github/workflows/ci.yml)
+  if [[ ! "$jackal_ref" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Expected a Jackal commit pin in .github/workflows/ci.yml" >&2
+    exit 1
+  fi
+
+  jackal_dir=$(mktemp -d)
+  trap 'rm -rf -- "$jackal_dir"' EXIT
+  git -C "$jackal_dir" init --quiet
+  git -C "$jackal_dir" fetch --quiet --depth 1 https://github.com/LizardByte/jackal.git "$jackal_ref"
+  git -C "$jackal_dir" checkout --quiet --detach FETCH_HEAD
+  preview_config="$jackal_dir/_config_readthedocs.yml"
   printf 'baseurl: "/%s"\n' "${READTHEDOCS_VERSION}" > "$preview_config"
 
-  cd site-build
+  cd "$jackal_dir"
+  export BUNDLE_FROZEN=true
   bundle install
   bundle exec jekyll build --source "$source_dir" \
-    --config "_config.yml,_preview.yml,$preview_config" --destination "$output_dir"
+    --config "$source_dir/_config_jackal.yml,$source_dir/_config_jackal_preview.yml,$preview_config" \
+    --destination "$output_dir"
   exit 0
 fi
 
