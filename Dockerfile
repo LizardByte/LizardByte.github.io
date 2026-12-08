@@ -37,7 +37,7 @@ targets=(
 for base_dir in "${base_dirs[@]}"; do
   for target in "${targets[@]}"; do
     if [ -e "$base_dir/$target" ]; then
-      cp -rf "$base_dir/$target" "${TMPDIR}/"
+      cp -Rf "$base_dir/$target" "${TMPDIR}/"
     fi
   done
 done
