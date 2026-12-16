@@ -20,6 +20,13 @@ This repo contains the source files for the [LizardByte](https://app.lizardbyte.
 
 The page is built using jekyll and hosted on GitHub Pages.
 
+### Front matter
+
+Run `npm ci --ignore-scripts` once, then `npx jest --runTestsByPath tests/front-matter.test.cjs`
+to check YAML front matter in posts, pages, layouts and assets. The same check runs in `npm test`.
+Use a YAML mapping with unique keys between the opening and closing `---` lines. Empty blocks are valid.
+The check ignores page content after the closing delimiter.
+
 ### Project discovery
 
 The Projects section reads public repository data from dashboard's `github/repos.json` and the
