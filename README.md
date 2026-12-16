@@ -185,3 +185,10 @@ build:
         - "./tmp/readthedocs_build.sh"
 
 ```
+
+## License
+
+LizardByte LLC makes its original material available under the
+LizardByte Source-Available License 1.0. See `LICENSE` for the terms.
+Separate third-party notices govern the files they identify. The site's
+[licenses and attributions](licenses.html) list its dependencies.
