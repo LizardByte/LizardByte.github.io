@@ -185,3 +185,12 @@ build:
         - "./tmp/readthedocs_build.sh"
 
 ```
+
+## License
+
+LizardByte LLC makes its original material available under the
+[LizardByte Source-Available License 1.0](LICENSE). Material covered by prior
+AGPL grants or contributor terms is available under the
+[GNU Affero General Public License version 3](LICENSES/AGPL-3.0.txt). Separate
+third-party notices govern the files they identify. The site's
+[licenses and attributions](licenses.html) list its dependencies.
