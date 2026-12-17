@@ -21,7 +21,7 @@ This post will show you how to sign your Git commits in Windows using GPG and Kl
 ## Create new OpenPGP certificate
 1. Open Kleopatra and select "New Key Pair"
 
-   ![New Key Pair](/assets/img/posts/2024-12-08-git-commit-signing-in-windows/new-key-pair.png)
+   ![New Key Pair]({{ '/assets/img/posts/2024-12-08-git-commit-signing-in-windows/new-key-pair.png' | relative_url }})
 
 2. Enter your GitHub username and email. The email must be one you have assigned to your GitHub account.
    You can find your no-reply email https://github.com/settings/emails on this page if you have one set.
