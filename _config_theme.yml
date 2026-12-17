@@ -170,7 +170,7 @@ defaults:
       layout: "page"
       <<: *ALL_PAGES
 
-# Exclude these files from the production site
+# Exclude build files and the theme checkout, whose sample posts would appear in previews.
 exclude:
   - Dockerfile
   - Gemfile
@@ -178,6 +178,7 @@ exclude:
   - LICENSE
   - README.md
   - scripts/
+  - third-party/beautiful-jekyll/
 
 include:
   - .well-known
