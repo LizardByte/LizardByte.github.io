@@ -29,6 +29,7 @@ function gamepadFixture() {
     document.body.innerHTML = `
         <div id="GamepadTester"></div>
         <div id="gamepad-selector-container"><div id="gamepad-selector"></div></div>
+        <label id="firefox-xbox-options" hidden><input type="checkbox" id="firefox-xbox-correction" checked></label>
         <div id="gamepad-info"></div>
         <div id="gamepad-status"><span id="gamepad-status-message"></span></div>
         <div id="firefox-switch-warning"></div>
@@ -281,6 +282,85 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
     expect(document.getElementById('gamepad-status').classList.contains('alert-warning')).toBe(true);
 
     animationCallbacks.get(nextAnimationId)?.();
+});
+
+const linuxFirefox = 'Mozilla/5.0 (X11; Linux x86_64; rv:155.0) Gecko/20100101 Firefox/155.0';
+const firefoxSeriesId = '045e-0b13-Sunshine (libvirtualhid) X-Box Series Controller';
+
+function startFirefoxTester(overrides = {}, userAgent = linuxFirefox) {
+    gamepadFixture();
+    const harness = createHarness();
+    // Physical X arrives at button 3. Share is 17, followed by two reserved buttons.
+    const buttons = Array.from({ length: 20 }, (_, i) => {
+        const pressed = i === 3 || i === 17;
+        return Object.freeze({ pressed, value: Number(pressed) });
+    });
+    const pad = makeGamepad(0, {
+        id: firefoxSeriesId,
+        mapping: 'standard',
+        axes: [0.25, -0.25, 0, 1],
+        buttons: Object.freeze(buttons),
+        ...overrides,
+    });
+    jest.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad] });
+    globalThis.requestAnimationFrame = jest.fn(() => 42);
+    globalThis.cancelAnimationFrame = jest.fn();
+    captureDomReady()();
+    return { pad, harness, nextFrame: () => globalThis.requestAnimationFrame.mock.lastCall[0]() };
+}
+
+test('shows the 18 physical Xbox Series controls on Linux Firefox and preserves raw button values', () => {
+    const { pad, harness, nextFrame } = startFirefoxTester();
+    const toggle = document.getElementById('firefox-xbox-correction');
+    const displayed = harness.visualizer.update.mock.lastCall[0];
+
+    expect(displayed.buttons).toHaveLength(18);
+    expect(displayed.buttons[2]).toBe(pad.buttons[3]);
+    expect(displayed.buttons[3]).toBe(pad.buttons[2]);
+    expect(displayed.buttons[17]).toBe(pad.buttons[17]);
+    expect(displayed.axes).toBe(pad.axes);
+    expect(harness.visualizer.mount).toHaveBeenLastCalledWith(displayed);
+    expect(harness.helper.getVibrationCapabilities).toHaveBeenLastCalledWith(pad);
+    expect(document.getElementById('firefox-xbox-options').hidden).toBe(false);
+    expect(document.querySelector('.gamepad-selector-meta').textContent).toContain('18 buttons');
+    expect(document.getElementById('gamepad-buttons-count').textContent).toBe('18');
+    expect(document.querySelectorAll('.circular-button')).toHaveLength(18);
+    expect(document.getElementById('button-value-2').textContent).toBe('1.00');
+    expect(document.getElementById('button-value-3').textContent).toBe('0.00');
+    expect(document.getElementById('button-value-17').textContent).toBe('1.00');
+    const raw = document.getElementById('raw-data').textContent;
+    expect(raw).toContain('Button 3: { pressed: true');
+    expect(raw).toContain('Button 19:');
+
+    toggle.click();
+    nextFrame();
+    expect(harness.visualizer.update.mock.lastCall[0]).toBe(pad);
+    expect(document.querySelectorAll('.circular-button')).toHaveLength(20);
+    expect(document.getElementById('button-value-3').textContent).toBe('1.00');
+    expect(document.getElementById('gamepad-buttons-count').textContent).toBe('20');
+    expect(document.getElementById('raw-data').textContent).toBe(raw);
+
+    toggle.click();
+    pad.buttons = pad.buttons.with(2, pad.buttons[3]).with(3, pad.buttons[2]);
+    nextFrame();
+    expect(document.getElementById('button-value-3').textContent).toBe('1.00');
+    expect(document.getElementById('button-value-2').textContent).toBe('0.00');
+    expect(document.getElementById('button-18')).toBeNull();
+});
+
+test.each([
+    ['physical Series', { id: firefoxSeriesId.replace('Sunshine (libvirtualhid) ', '') }],
+    ['different product', { id: firefoxSeriesId.replace('0b13', '0b20') }],
+    ['nonstandard mapping', { mapping: '' }],
+    ['extra axes', { axes: [0, 0, 0, 0, 0, 0] }],
+    ['already mapped buttons', { buttons: Array(18).fill({ pressed: false, value: 0 }) }],
+    ['Windows Firefox', {}, linuxFirefox.replace('X11; Linux x86_64', 'Windows NT 10.0')],
+    ['Linux Chromium', {}, linuxFirefox.replace('Firefox', 'Chrome')],
+])('leaves the original button mapping intact for %s', (_name, overrides, userAgent = linuxFirefox) => {
+    const { pad, harness } = startFirefoxTester(overrides, userAgent);
+    expect(document.getElementById('firefox-xbox-options').hidden).toBe(true);
+    expect(harness.visualizer.update.mock.lastCall[0]).toBe(pad);
 });
 
 test('activates gamepads that are already connected at startup', () => {

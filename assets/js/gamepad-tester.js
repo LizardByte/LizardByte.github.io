@@ -30,6 +30,37 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
+    const firefoxXboxOptions = document.getElementById('firefox-xbox-options');
+    const firefoxXboxCorrection = document.getElementById('firefox-xbox-correction');
+    const linuxFirefox = navigator.userAgent.includes('X11; Linux ')
+        && /\bFirefox\/\d/.test(navigator.userAgent);
+
+    /** Match the Linux Firefox layout reported in libvirtualhid#83, including both reserved slots. */
+    function hasFirefoxXboxLayout(gamepad) {
+        return linuxFirefox
+            && gamepad?.id === '045e-0b13-Sunshine (libvirtualhid) X-Box Series Controller'
+            && gamepad.mapping === 'standard'
+            && gamepad.axes.length === 4
+            && gamepad.buttons.length === 20;
+    }
+
+    /**
+     * Firefox applies its X/Y fix only to xpad and microsoft devices. For Sunshine's
+     * uinput device it also lists the reserved BTN_C and BTN_Z slots after Share.
+     * Only adjust the display, leaving the browser's Gamepad intact for rumble and raw data.
+     */
+    function firefoxXboxControls(gamepad) {
+        if (!hasFirefoxXboxLayout(gamepad) || !firefoxXboxCorrection.checked) {
+            return gamepad;
+        }
+
+        const buttons = gamepad.buttons.slice(0, 18);
+        [buttons[2], buttons[3]] = [buttons[3], buttons[2]];
+        return { id: gamepad.id, axes: gamepad.axes, buttons };
+    }
+
+    firefoxXboxCorrection.addEventListener('change', updateGamepadSelector);
+
     // Watch for theme changes to update button images
     const themeObserver = new MutationObserver(function(mutations) {
         mutations.forEach(function(mutation) {
@@ -109,6 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateGamepadSelector() {
         gamepadSelector.innerHTML = '';
 
+        firefoxXboxOptions.hidden = !hasFirefoxXboxLayout(gamepads[activeGamepadIndex]);
         const gamepadIndices = Object.keys(gamepads);
         const hasGamepads = gamepadIndices.length > 0;
         const hasFirefoxSwitchMappingIssue = Object.values(gamepads).some(gamepad =>
@@ -132,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const isActive = activeGamepadIndex !== null && Number.parseInt(index) === activeGamepadIndex;
                 card.setAttribute('aria-pressed', isActive.toString());
 
-                const gamepadInfo = gamepads[index];
+                const gamepadInfo = firefoxXboxControls(gamepads[index]);
                 const typeInfo = gamepadHelper.getGamepadInfo(gamepadInfo.id);
                 card.setAttribute('aria-label', `${isActive ? 'Active controller' : 'Select controller'}: ${typeInfo.name}`);
 
@@ -160,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function initGamepadVisual() {
         const gamepad = navigator.getGamepads()[activeGamepadIndex];
-        gamepadVisualizer.mount(gamepad);
+        gamepadVisualizer.mount(firefoxXboxControls(gamepad));
     }
 
     // Initialize gamepad button UI elements
@@ -168,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const buttonsContainer = document.getElementById('buttons-container');
         buttonsContainer.innerHTML = '';
 
-        const gamepad = navigator.getGamepads()[activeGamepadIndex];
+        const gamepad = firefoxXboxControls(navigator.getGamepads()[activeGamepadIndex]);
         if (!gamepad) return;
 
         const controllerType = gamepadHelper.detectControllerType(gamepad.id);
@@ -280,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Update the gamepad info function to include vibration status
-    function updateGamepadInfo(gamepad) {
+    function updateGamepadInfo(gamepad, buttonCount) {
         const gamepadInfo = gamepadHelper.getGamepadInfo(gamepad.id);
         const vibrationCapabilities = gamepadHelper.getVibrationCapabilities(gamepad);
 
@@ -288,7 +320,7 @@ document.addEventListener('DOMContentLoaded', function() {
         updateTextContent('gamepad-index', gamepad.index);
         updateTextContent('gamepad-connected', gamepad.connected);
         updateTextContent('gamepad-mapping', gamepad.mapping || 'No mapping');
-        updateTextContent('gamepad-buttons-count', gamepad.buttons.length);
+        updateTextContent('gamepad-buttons-count', buttonCount);
         updateTextContent('gamepad-axes-count', gamepad.axes.length);
         updateTextContent('gamepad-type', gamepadInfo.type);
         updateTextContent('gamepad-name', gamepadInfo.name);
@@ -544,10 +576,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const gamepad = gamepads[activeGamepadIndex];
 
             // Update all the UI elements
-            updateGamepadInfo(gamepad);
-            updateButtons(gamepad);
-            gamepadVisualizer.update(gamepad);
-            updateAxes(gamepad);
+            const controls = firefoxXboxControls(gamepad);
+            updateGamepadInfo(gamepad, controls.buttons.length);
+            updateButtons(controls);
+            gamepadVisualizer.update(controls);
+            updateAxes(controls);
             updateRawData(gamepad);
         }
 
