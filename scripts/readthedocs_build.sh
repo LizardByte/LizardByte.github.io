@@ -232,7 +232,7 @@ targets=(
 for base_dir in "${base_dirs[@]}"; do
   for target in "${targets[@]}"; do
     if [[ -e "${base_dir}/${target}" ]]; then
-      cp -rf "${base_dir}/${target}" "${TMPDIR}/"
+      cp -Rf "${base_dir}/${target}" "${TMPDIR}/"
     fi
   done
 done
@@ -249,6 +249,11 @@ if [[ "${sub_project}" == "false" ]]; then
   # Main-site pages exist in this preview; consumer previews link to the published main site.
   echo "root_baseurl: /${READTHEDOCS_VERSION}" >> _config_rtd.yml
   echo "url-canonical: /${READTHEDOCS_VERSION}/" >> _config_rtd.yml
+
+  # Giscus loads the stylesheet inside its own iframe and needs the full preview URL.
+  if [[ -n "${READTHEDOCS_CANONICAL_URL:-}" ]]; then
+    printf 'giscus:\n  theme: "%s/assets/css/giscus.css"\n' "${READTHEDOCS_CANONICAL_URL%/}" >> _config_rtd.yml
+  fi
 fi
 echo "_config_rtd.yml:"
 cat _config_rtd.yml

@@ -42,6 +42,9 @@ The consumer does not infer a site URL from an organization or repository name.
 Project pages keep their own `url` and `baseurl` for assets and database requests. Read the Docs project previews link
 to the published main site; previews of the main site override `url-canonical` with their own version path.
 
+For the main site's PR previews, the build uses `READTHEDOCS_CANONICAL_URL` to give the Giscus iframe an absolute
+URL for the preview's own stylesheet. Read the Docs checks that the stylesheet exists and the rendered HTML links to it.
+
 ### CrowdIn Localization
 
 <p align="center">
