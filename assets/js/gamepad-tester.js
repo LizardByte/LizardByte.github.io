@@ -15,6 +15,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const gamepadStatus = document.getElementById('gamepad-status');
     const gamepadStatusMessage = document.getElementById('gamepad-status-message');
     const firefoxSwitchWarning = document.getElementById('firefox-switch-warning');
+    const xboxSeriesOptions = document.getElementById('xbox-series-options');
+    const xboxSeriesCorrection = document.getElementById('xbox-series-correction');
+    const linuxChromium = navigator.userAgent.includes('X11; Linux ')
+        && /\b(?:Chrome|HeadlessChrome|Chromium)\/\d/.test(navigator.userAgent);
+    const virtualSeriesId =
+        'Sunshine (libvirtualhid) X-Box Series Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)';
     const gamepadAssetBasePath = `https://cdn.jsdelivr.net/npm/@lizardbyte/gamepad-helper@${gamepadHelperVersion}/assets/img/gamepads/`;
     const gamepadVisualizer = gamepadHelper.createVisualizer(
         document.getElementById('controller-visual'),
@@ -118,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function() {
         );
         gamepadTester.classList.toggle('has-gamepad', hasGamepads);
         firefoxSwitchWarning.hidden = !hasFirefoxSwitchMappingIssue;
+        xboxSeriesOptions.hidden = !needsXboxCorrection(gamepads[activeGamepadIndex]);
 
         if (hasGamepads) {
             gamepadSelectorContainer.style.removeProperty('display');
@@ -158,9 +165,37 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    /** Match the Linux Chromium layout in libvirtualhid#84 without matching physical pads with the same VID/PID. */
+    function needsXboxCorrection(gamepad) {
+        return linuxChromium
+            && gamepad?.id === virtualSeriesId
+            && gamepad.mapping === 'standard'
+            && gamepad.axes.length === 4
+            && gamepad.buttons.length === 18;
+    }
+
+    /**
+     * Undo Chromium's physical Bluetooth mapping for the display only.
+     * Keep the original Gamepad for raw readings and vibration.
+     */
+    function displayControls(gamepad) {
+        if (!needsXboxCorrection(gamepad) || !xboxSeriesCorrection.checked) {
+            return gamepad;
+        }
+
+        const [leftX, leftY, leftTrigger, rightX] = gamepad.axes;
+        const rightY = gamepad.buttons[7].value * 2 - 1;
+        const value = (leftTrigger + 1) / 2;
+        const pressedThreshold = 30 / 255; // Chromium's GamepadButton::kDefaultButtonPressedThreshold
+        const buttons = [...gamepad.buttons];
+        buttons[7] = gamepad.buttons[6];
+        buttons[6] = { value, pressed: value > pressedThreshold, touched: value > 0 };
+        return { id: gamepad.id, axes: [leftX, leftY, rightX, rightY], buttons };
+    }
+
     function initGamepadVisual() {
         const gamepad = navigator.getGamepads()[activeGamepadIndex];
-        gamepadVisualizer.mount(gamepad);
+        gamepadVisualizer.mount(displayControls(gamepad));
     }
 
     // Initialize gamepad button UI elements
@@ -545,9 +580,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Update all the UI elements
             updateGamepadInfo(gamepad);
-            updateButtons(gamepad);
-            gamepadVisualizer.update(gamepad);
-            updateAxes(gamepad);
+            const controls = displayControls(gamepad);
+            updateButtons(controls);
+            gamepadVisualizer.update(controls);
+            updateAxes(controls);
             updateRawData(gamepad);
         }
 
