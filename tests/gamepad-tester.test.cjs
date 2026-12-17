@@ -32,6 +32,7 @@ function gamepadFixture() {
         <div id="gamepad-info"></div>
         <div id="gamepad-status"><span id="gamepad-status-message"></span></div>
         <div id="firefox-switch-warning"></div>
+        <label id="xbox-series-options" hidden><input type="checkbox" id="xbox-series-correction" checked></label>
         <div id="controller-visual"></div>
         <div id="buttons-container"></div>
         <div id="axes-container"></div>
@@ -300,4 +301,77 @@ test('activates gamepads that are already connected at startup', () => {
     expect(document.getElementById('gamepad-status-message').textContent).toContain('Controller 1 connected');
     expect(harness.visualizer.mount).toHaveBeenCalledWith(initial);
     expect(globalThis.requestAnimationFrame).toHaveBeenCalled();
+});
+
+const linuxChromium = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36';
+const seriesId = 'Sunshine (libvirtualhid) X-Box Series Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)';
+
+function startXboxTester(overrides = {}, userAgent = linuxChromium) {
+    gamepadFixture();
+    const harness = createHarness();
+    const buttons = Array.from({ length: 18 }, () => ({ pressed: false, value: 0 }));
+    // Chromium exposes RT on B6 and right stick Y on B7, scaled from [-1, 1] to [0, 1].
+    buttons[6] = { pressed: true, value: 0.75 };
+    buttons[7] = { pressed: true, value: 0.125 };
+    buttons[17] = { pressed: true, value: 1 };
+    const pad = makeGamepad(0, {
+        id: seriesId,
+        mapping: 'standard',
+        axes: Object.freeze([0.25, -0.25, -0.5, 0.625]),
+        buttons: Object.freeze(buttons.map(Object.freeze)),
+        ...overrides,
+    });
+    jest.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad] });
+    globalThis.requestAnimationFrame = jest.fn(() => 42);
+    globalThis.cancelAnimationFrame = jest.fn();
+    captureDomReady()();
+    return { pad, harness, nextFrame: () => globalThis.requestAnimationFrame.mock.lastCall[0]() };
+}
+
+test('corrects the virtual Xbox Series controls for Linux Chromium without changing raw input', () => {
+    const { pad, harness, nextFrame } = startXboxTester();
+    const toggle = document.getElementById('xbox-series-correction');
+    const displayed = harness.visualizer.update.mock.lastCall[0];
+    expect(displayed.axes).toEqual([0.25, -0.25, 0.625, -0.75]);
+    expect(document.getElementById('xbox-series-options').hidden).toBe(false);
+    expect(displayed.buttons[6]).toMatchObject({ value: 0.25, pressed: true });
+    expect(displayed.buttons[7]).toBe(pad.buttons[6]);
+    expect(displayed.buttons[17]).toBe(pad.buttons[17]);
+    expect(harness.visualizer.mount).toHaveBeenLastCalledWith(displayed);
+    expect(document.getElementById('button-value-6').textContent).toBe('0.25');
+    expect(document.getElementById('button-value-7').textContent).toBe('0.75');
+    expect(document.getElementById('axis-value-2').textContent).toBe('0.63');
+    expect(document.getElementById('axis-value-3').textContent).toBe('-0.75');
+    const raw = document.getElementById('raw-data').textContent;
+    expect(raw).toContain('Axis 2: -0.50');
+    expect(raw).toContain('Button 7: { pressed: true, value: 0.13 }');
+
+    toggle.click();
+    nextFrame();
+    expect(harness.visualizer.update.mock.lastCall[0]).toBe(pad);
+    expect(document.getElementById('axis-value-2').textContent).toBe('-0.50');
+    expect(document.getElementById('button-value-6').textContent).toBe('0.75');
+    expect(document.getElementById('raw-data').textContent).toBe(raw);
+
+    toggle.click();
+    pad.axes = [0, 0, -1, 1];
+    nextFrame();
+    expect(harness.visualizer.update.mock.lastCall[0].buttons[6]).toMatchObject({ value: 0, pressed: false });
+    expect(document.getElementById('axis-value-2').textContent).toBe('1.00');
+});
+
+test.each([
+    ['physical Xbox Series', { id: seriesId.replace('Sunshine (libvirtualhid) ', '') }],
+    ['Xbox One', { id: seriesId.replace('0b13', '0b20') }],
+    ['nonstandard mapping', { mapping: '' }],
+    ['extra axes', { axes: [0, 0, 0, 0, 0, 0] }],
+    ['missing Share button', { buttons: [] }],
+    ['Windows', {}, linuxChromium.replace('X11; Linux x86_64', 'Windows NT 10.0')],
+    ['Android', {}, linuxChromium.replace('X11; Linux x86_64', 'Linux; Android 12')],
+    ['Firefox', {}, 'Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/155.0'],
+])('keeps browser controls unchanged for %s', (_name, overrides, userAgent = linuxChromium) => {
+    const { harness, pad } = startXboxTester(overrides, userAgent);
+    expect(document.getElementById('xbox-series-options').hidden).toBe(true);
+    expect(harness.visualizer.update.mock.lastCall[0]).toBe(pad);
 });
