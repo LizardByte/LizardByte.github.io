@@ -17,12 +17,30 @@ debian_repositories:
   - name: Stable
     content: |
       ```bash
-      curl -1sLf 'https://dl.cloudsmith.io/public/lizardbyte/stable/cfg/setup/bash.deb.sh' | sudo -E bash
+      (
+          . /etc/os-release
+          set --
+          if [ -n "${UBUNTU_CODENAME:-}" ]; then
+              set -- distro=ubuntu codename="$UBUNTU_CODENAME"
+          elif [ -n "${DEBIAN_CODENAME:-}" ]; then
+              set -- distro=debian codename="$DEBIAN_CODENAME"
+          fi
+          curl -1sLf 'https://dl.cloudsmith.io/public/lizardbyte/stable/cfg/setup/bash.deb.sh' | sudo "$@" bash
+      )
       ```
   - name: Beta
     content: |
       ```bash
-      curl -1sLf 'https://dl.cloudsmith.io/public/lizardbyte/beta/cfg/setup/bash.deb.sh' | sudo -E bash
+      (
+          . /etc/os-release
+          set --
+          if [ -n "${UBUNTU_CODENAME:-}" ]; then
+              set -- distro=ubuntu codename="$UBUNTU_CODENAME"
+          elif [ -n "${DEBIAN_CODENAME:-}" ]; then
+              set -- distro=debian codename="$DEBIAN_CODENAME"
+          fi
+          curl -1sLf 'https://dl.cloudsmith.io/public/lizardbyte/beta/cfg/setup/bash.deb.sh' | sudo "$@" bash
+      )
       ```
 
 rpm_repositories:
@@ -67,6 +85,13 @@ Ubuntu, Fedora, or openSUSE release automatically.
 Choose either the stable or beta repository below. You only need to configure one of them.
 
 ### Debian and Ubuntu
+
+The commands below use the Ubuntu or Debian base named in `/etc/os-release` when your distribution provides
+`UBUNTU_CODENAME` or `DEBIAN_CODENAME`. For example, Pop!_OS 22.04 uses Ubuntu Jammy and Linux Mint 22.3 uses
+Ubuntu Noble. Otherwise, Cloudsmith detects your distribution and release automatically.
+
+If you previously configured a Linux Mint or Pop!_OS source, rerun the setup command for the same channel once
+to update the APT source.
 
 {% include tabs.html tabs=page.debian_repositories %}
 
