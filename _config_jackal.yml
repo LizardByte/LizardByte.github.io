@@ -47,6 +47,7 @@ defaults:
 
 jackal:
   name: LizardByte
+  icon_include: action-icon.html
   copyright: LizardByte
   feed: /feed.xml
   search: /search/
@@ -57,6 +58,7 @@ jackal:
     - /assets/css/notices.css
   analytics: G-SSW90X5YZX
   product:
+    palette: forest
     logo: /assets/img/navbar-avatar.png
     icon: /favicon.ico
     container: wide
@@ -66,7 +68,6 @@ jackal:
     - /assets/js/crowdin-init.js
     - https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js
     - /assets/js/lucide-init.js
-    - /assets/js/jackal-tabs.js
   nav:
     - label: Donate
       items:

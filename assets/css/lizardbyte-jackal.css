@@ -1,6 +1,4 @@
 :root {
-  --jackal-accent: light-dark(#22632a, #91df92);
-  --jackal-accent-soft: light-dark(#e1f0df, #203923);
   --link-col: var(--jackal-accent);
   --navbar-col: var(--jackal-surface);
   --navbar-border-col: var(--jackal-border);
@@ -68,18 +66,6 @@
 .jackal-main dialog::backdrop { background: #0009; }
 .jackal-dialog-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 
-.tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
-.tabs [role="tab"] {
-  border: 1px solid var(--jackal-border);
-  border-radius: .5rem;
-  background: var(--jackal-surface);
-  color: inherit;
-  padding: .4rem .75rem;
-  font: inherit;
-  cursor: pointer;
-}
-.tabs [aria-selected="true"] { background: var(--jackal-accent-soft); color: var(--jackal-accent); }
-
 .project-card-links { gap: .75rem; }
 .project-card-links .nav-link { margin: 0; }
 .roadmap-card-title { background: none; border: 0; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
@@ -141,22 +127,7 @@ html:has(#issueModal[open]) { overflow: hidden; }
   }
 }
 
-.site-intro {
-  max-width: 54rem;
-  padding-top: clamp(2rem, 4vw, 4rem);
-  margin: 0 auto 1.75rem;
-  text-align: center;
-}
-.site-intro h1 {
-  margin: .65rem 0 1rem;
-  font-size: clamp(2rem, 4.25vw, 3.75rem);
-  letter-spacing: -.055em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.site-intro .lead { color: var(--jackal-muted); max-width: 64ch; margin-inline: auto; text-wrap: balance; }
-.site-intro .button { margin-top: 1.5rem; }
-.site-intro .site-kicker, .jackal-card .site-kicker {
+.jackal-card .site-kicker {
   display: inline-flex;
   gap: .5rem;
   align-items: center;
