@@ -66,7 +66,7 @@ $admonitions:
 }
 
 // Light theme - keep title text dark
-[data-bs-theme="light"] .admonition .admonition-title {
+[data-theme="light"] .admonition .admonition-title {
     color: #212529;
 }
 
@@ -93,14 +93,16 @@ $admonitions:
 
 // Apply light theme title backgrounds
 @each $name, $light-bg in $admonitions-light {
-    [data-bs-theme="light"] .admonition.#{$name} .admonition-title {
+    [data-theme="light"] .admonition.#{$name} .admonition-title {
         background-color: #{$light-bg};
     }
 }
 
 // Apply dark theme title backgrounds
 @each $name, $dark-bg in $admonitions-dark {
-    [data-bs-theme="dark"] .admonition.#{$name} .admonition-title {
+    [data-theme="dark"] .admonition.#{$name} .admonition-title {
         background-color: #{$dark-bg};
     }
 }
+
+.admonition > :last-child { margin-bottom: 1rem; }

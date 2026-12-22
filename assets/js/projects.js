@@ -166,7 +166,13 @@ function createRepoDataRow(repo, card_footer) {
     github_link.target = "_blank"
     repo_data_row.appendChild(github_link)
 
-    github_link.textContent = "GitHub"
+    github_link.setAttribute("aria-label", "View repository on GitHub")
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    const symbol = document.createElementNS(icon.namespaceURI, "use")
+    symbol.setAttribute("href", "/assets/jackal/social.svg#github")
+    icon.setAttribute("aria-hidden", "true")
+    icon.appendChild(symbol)
+    github_link.appendChild(icon)
 
     let star_link = document.createElement("a")
     star_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
@@ -185,7 +191,7 @@ function createRepoDataRow(repo, card_footer) {
     fork_link.textContent = globalThis.formatNumber(repo['forks'])
     repo_data_row.appendChild(fork_link)
 
-    fork_link.append(" forks")
+    fork_link.classList.add("project-forks")
     fork_link.setAttribute("aria-label", "View forks")
 
     return repo_data_row

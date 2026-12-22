@@ -52,11 +52,13 @@ jackal:
   search: /search/
   tags: /tags/
   share: true
+  share_platforms: [x, facebook, linkedin, reddit]
+  styles:
+    - /assets/css/notices.css
   analytics: G-SSW90X5YZX
   product:
     logo: /assets/img/navbar-avatar.png
     icon: /favicon.ico
-    navigation: menu
     container: wide
     brand_styles: /assets/css/lizardbyte-jackal.css
   scripts:

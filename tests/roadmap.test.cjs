@@ -51,6 +51,20 @@ afterEach(() => {
 });
 
 describe('roadmap', () => {
+    test('closes only for clicks outside the dialog bounds', () => {
+        roadmapFixture();
+        globalThis.fetch = jest.fn().mockResolvedValue(response([]));
+        const modal = document.getElementById('issueModal');
+        modal.close = jest.fn();
+        modal.getBoundingClientRect = () => ({ left: 10, right: 80, top: 10, bottom: 80 });
+        captureDomReady()();
+        modal.appendChild(document.createElement('p')).click();
+        modal.dispatchEvent(new MouseEvent('click', { clientX: 15, clientY: 15 }));
+        expect(modal.close).not.toHaveBeenCalled();
+        modal.dispatchEvent(new MouseEvent('click', { clientX: 15, clientY: 90 }));
+        expect(modal.close).toHaveBeenCalledTimes(1);
+    });
+
     test('renders empty and failed API states', async () => {
         roadmapFixture();
         globalThis.fetch = jest.fn().mockResolvedValue(response([]));

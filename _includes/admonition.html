@@ -32,8 +32,6 @@
         {% if icon != "" %}<i data-lucide="{{ icon }}" aria-hidden="true"></i>{% endif %}
         {{ title }}
     </p>
-    <p>
-        {{ include.body | markdownify }}
-    </p>
+    {{ include.body | markdownify }}
 </div>
 {% endif %}

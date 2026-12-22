@@ -86,3 +86,57 @@
 .project-card-links .nav-link { margin: 0; }
 .roadmap-card-title { background: none; border: 0; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
 .roadmap-card-title:hover { text-decoration: underline; }
+
+.project-grid .card { display: flex; flex-direction: column; }
+.project-grid .card-footer { margin-top: auto; }
+.project-grid .hover-zoom { overflow: hidden; }
+.project-grid .hover-zoom a { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-grid .card-img-top { transition: transform .25s ease; }
+  .project-grid .hover-zoom a:is(:hover, :focus-visible) img { transform: scale(1.07); }
+}
+.project-grid .card-title { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1.25rem; }
+.project-grid .badge {
+  background: var(--jackal-accent-soft);
+  color: var(--jackal-accent);
+  font-size: .75rem;
+  padding: .16rem .55rem;
+  border-radius: .4rem;
+}
+.project-card-links, .project-grid .card-group { display: flex; align-items: center; flex-wrap: wrap; margin-top: .8rem; }
+.project-grid .nav-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--jackal-ink); }
+.project-grid .nav-link:hover { color: var(--jackal-accent); }
+.project-grid .nav-link svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+.project-grid .project-forks::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  background: currentColor;
+  mask: url("../img/icons/fork.svg") center / contain no-repeat;
+}
+[data-theme="dark"] .project-grid .readthedocs-icon { filter: brightness(0) invert(1); }
+[data-theme="light"] .project-grid .language-logo { filter: drop-shadow(0 1px 2px #0006); }
+
+#Roadmap .d-flex, #issueModal .d-flex { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+#Roadmap .justify-content-between, #issueModal .justify-content-between { justify-content: space-between; }
+#issueModal { width: 50rem; overscroll-behavior: contain; }
+#issueModalLabel { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.25; }
+#issueModalBody .mb-3 { margin-block: 1.25rem; }
+#issueModalBody :is(h1, h2, h3, h4) { margin-block: 1.35em .35em; font-size: 1.15rem; }
+#issueModalBody p + p { margin-block-start: .8rem; }
+#issueModalBody img { max-width: 100%; }
+#issueModalBody pre { overflow-x: auto; }
+#issueModal .jackal-dialog-actions { padding-top: 1rem; border-top: 1px solid var(--jackal-border); }
+html:has(#issueModal[open]) { overflow: hidden; }
+@media (max-width: 44rem), (max-height: 30rem) {
+  #issueModal {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+  }
+}

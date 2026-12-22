@@ -14,6 +14,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const issueModalLabel = document.getElementById('issueModalLabel');
     const viewOnGithubBtn = document.getElementById('viewOnGithub');
 
+    // Support browsers that don't yet implement dialog closedby="any".
+    issueModal.addEventListener('click', event => {
+        if (event.target !== issueModal) return;
+        const rect = issueModal.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) {
+            issueModal.close();
+        }
+    });
+
     // GitHub API endpoint for your repository's issues
     const apiUrl = 'https://api.github.com/repos/LizardByte/roadmap/issues?state=open&labels=planned&per_page=100';
 
