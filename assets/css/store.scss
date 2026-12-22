@@ -2,10 +2,6 @@
 layout: null
 ---
 
-.header-section {
-  display: none;
-}
-
 .storefront {
   --store-border: var(--navbar-border-col);
   --store-muted: var(--footer-text-col);
@@ -13,7 +9,6 @@ layout: null
   --store-surface-alt: var(--footer-col);
 
   padding-bottom: 1.5rem;
-  padding-top: 4.75rem;
 }
 
 .storefront svg.lucide {
@@ -23,23 +18,12 @@ layout: null
   width: 1em;
 }
 
-.storefront-intro {
-  max-width: 48rem;
-}
-
-.storefront-kicker,
 .store-product-category {
   color: var(--link-col);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.storefront-kicker {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.5rem;
 }
 
 .storefront-assurance {
@@ -165,7 +149,7 @@ layout: null
   padding: 1.25rem 1.5rem;
 }
 
-.store-product-title {
+.store-product-heading .store-product-title {
   font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   font-weight: 800;
   margin: 0.4rem 0 0.25rem;
@@ -257,7 +241,7 @@ layout: null
   gap: 0.75rem;
 }
 
-.store-product-actions .btn {
+.store-product-actions .button {
   align-items: center;
   display: inline-flex;
   gap: 0.55rem;
@@ -274,9 +258,9 @@ layout: null
   padding: 1rem 1.25rem;
 }
 
-.store-product-gallery .jackal-carousel {
-  margin-inline: auto;
-  max-width: 48rem;
+.store-product-gallery h3 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
 }
 
 .storefront-empty {
@@ -335,12 +319,6 @@ layout: null
   }
 }
 
-@media (min-width: 1200px) {
-  .storefront {
-    padding-top: 7.25rem;
-  }
-}
-
 @media (max-width: 767.98px) {
   .storefront-assurance {
     grid-template-columns: 1fr;
@@ -360,16 +338,12 @@ layout: null
     padding: 1.25rem;
   }
 
-
-
-
-
   .store-product-prices {
     grid-template-columns: 1fr;
   }
 
   .store-product-actions,
-  .store-product-actions .btn {
+  .store-product-actions .button {
     width: 100%;
   }
 }
@@ -377,7 +351,6 @@ layout: null
 @media (prefers-reduced-motion: reduce) {
   .store-product-card,
   .store-product-image,
-
   .store-product-card:hover,
   .store-product-card:hover .store-product-image {
     transform: none;

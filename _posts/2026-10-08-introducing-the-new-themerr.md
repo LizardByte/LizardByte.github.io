@@ -2,6 +2,7 @@
 layout: post
 title: Introducing the new Themerr
 subtitle: One theme song manager for Plex and Jellyfin
+cover_fit: contain
 cover-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Themerr_624x312.png
 thumbnail-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Themerr_624x312.png
 share-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Themerr_624x312.png

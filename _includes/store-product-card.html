@@ -28,7 +28,7 @@
             <div class="store-product-details">
                 <div class="store-product-heading">
                     <span class="store-product-category">{{ product.category }}</span>
-                    <h3 class="store-product-title">{{ product.name }}</h3>
+                    <h2 class="store-product-title">{{ product.name }}</h2>
                     <p class="store-product-tagline">{{ product.tagline }}</p>
                 </div>
 
@@ -104,8 +104,8 @@
 
     {% if product.screenshots %}
         <section class="store-product-gallery" aria-labelledby="{{ product.id }}-screenshots">
-            <h4 id="{{ product.id }}-screenshots">Screenshots</h4>
-            {% include jackal/carousel.html items=product.screenshots label=product.name %}
+            <h3 id="{{ product.id }}-screenshots">Screenshots</h3>
+            {% include jackal/gallery.html items=product.screenshots label=product.name %}
         </section>
     {% endif %}
 </article>

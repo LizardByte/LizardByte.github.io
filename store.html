@@ -2,10 +2,10 @@
 title: Store
 layout: page
 full-width: true
+hide_title: true
+lightbox: true
 css:
   - /assets/css/store.css
-js:
-  - /assets/jackal/carousel.js
 ---
 
 {% assign products = site.data.store_products %}
@@ -16,12 +16,12 @@ js:
 
 <section class="storefront" id="Storefront">
     <div class="container py-lg-2">
-        <header class="storefront-intro mx-auto mb-4 text-center">
-            <p class="storefront-kicker mb-2">
+        <header class="site-intro">
+            <p class="site-kicker">
                 <i data-lucide="shopping-bag" aria-hidden="true"></i>
                 LizardByte Store
             </p>
-            <h2 class="display-6 fw-bolder mb-3">Tools built for better streaming</h2>
+            <h1>Tools built for better streaming</h1>
             <p class="lead text-muted mb-0">
                 Purchase LizardByte products and help fund continued development across Sunshine and our other
                 open-source projects.

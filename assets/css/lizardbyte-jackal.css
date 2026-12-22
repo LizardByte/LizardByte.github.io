@@ -115,8 +115,10 @@
 [data-theme="dark"] .project-grid .readthedocs-icon { filter: brightness(0) invert(1); }
 [data-theme="light"] .project-grid .language-logo { filter: drop-shadow(0 1px 2px #0006); }
 
-#Roadmap .d-flex, #issueModal .d-flex { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-#Roadmap .justify-content-between, #issueModal .justify-content-between { justify-content: space-between; }
+:is(#Roadmap, #issueModal) .d-flex { display: flex; flex-wrap: wrap; gap: .35rem; }
+:is(#Roadmap, #issueModal) .badge { margin: 0; }
+:is(#Roadmap, #issueModal) .gap-1 { margin-top: .5rem; }
+#Roadmap .justify-content-between, #issueModal .justify-content-between { justify-content: space-between; gap: .5rem 1.5rem; }
 #issueModal { width: 50rem; overscroll-behavior: contain; }
 #issueModalLabel { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.25; }
 #issueModalBody .mb-3 { margin-block: 1.25rem; }
@@ -138,3 +140,37 @@ html:has(#issueModal[open]) { overflow: hidden; }
     border-radius: 0;
   }
 }
+
+.site-intro {
+  max-width: 54rem;
+  padding-top: clamp(2rem, 4vw, 4rem);
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+.site-intro h1 {
+  margin: .65rem 0 1rem;
+  font-size: clamp(2rem, 4.25vw, 3.75rem);
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.site-intro .lead { color: var(--jackal-muted); max-width: 64ch; margin-inline: auto; text-wrap: balance; }
+.site-intro .button { margin-top: 1.5rem; }
+.site-intro .site-kicker, .jackal-card .site-kicker {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  color: var(--jackal-accent);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#Channels h2 { margin-block: 2.75rem 1.25rem; text-align: center; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+#Channels h3 { font-size: 1.4rem; margin: 0; }
+#Channels .jackal-grid { align-items: stretch; }
+#Channels .jackal-card { position: relative; }
+#Channels .jackal-card:hover { border-color: var(--jackal-accent); }
+#Channels h3 a { color: var(--jackal-ink); text-decoration: none; }
+#Channels h3 a:hover, #Channels h3 a:focus-visible { color: var(--jackal-accent); }
+#Channels h3 a::after { content: ""; position: absolute; inset: 0; }
