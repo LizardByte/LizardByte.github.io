@@ -42,7 +42,6 @@
 :is(.project-grid, #issues-container) .card-body { padding: 1rem; }
 :is(.project-grid, #issues-container) .card-footer { padding: 0 1rem 1rem; }
 .project-grid .card-img-top { display: block; width: 100%; }
-.project-grid .card-title { margin-block: 0 .4rem; }
 .project-grid .language-logo { width: 1.2rem; height: 1.2rem; margin: .25rem; }
 .project-grid .readthedocs-icon { width: 1.25rem; height: 1.25rem; }
 .project-grid .commit-activity-graph { display: flex; min-height: 1.6rem; align-items: end; gap: .15rem; }
@@ -50,7 +49,6 @@
 .project-grid .commit-activity-graph div { flex: 1; }
 .project-grid .commit-bar-empty { background: var(--jackal-muted-surface); }
 .project-grid .commit-bar-active { background: var(--jackal-accent); }
-.project-grid .nav-link { margin-inline-end: .6rem; }
 .project-organization { display: block; color: var(--jackal-muted); font-size: .875rem; }
 
 .jackal-main .text-muted { color: var(--jackal-muted); }
@@ -82,7 +80,7 @@
 }
 .tabs [aria-selected="true"] { background: var(--jackal-accent-soft); color: var(--jackal-accent); }
 
-.project-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.project-card-links { gap: .75rem; }
 .project-card-links .nav-link { margin: 0; }
 .roadmap-card-title { background: none; border: 0; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
 .roadmap-card-title:hover { text-decoration: underline; }
@@ -95,7 +93,7 @@
   .project-grid .card-img-top { transition: transform .25s ease; }
   .project-grid .hover-zoom a:is(:hover, :focus-visible) img { transform: scale(1.07); }
 }
-.project-grid .card-title { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1.25rem; }
+.project-grid .card-title { margin-block: 0 .4rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1.25rem; }
 .project-grid .badge {
   background: var(--jackal-accent-soft);
   color: var(--jackal-accent);
