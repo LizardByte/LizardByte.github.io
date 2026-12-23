@@ -33,10 +33,11 @@ js:
         <option value="">All organizations</option>
       </select>
     </label>
-    <label for="project-search">Search projects
+    <div>
+      <label for="project-search">Search projects</label>
       <input id="project-search" type="search" disabled
              placeholder="Name, organization, or description" aria-controls="project-container">
-    </label>
+    </div>
   </div>
   <output id="project-status" aria-live="polite"
           for="project-organization project-search">Loading projects&hellip;</output>

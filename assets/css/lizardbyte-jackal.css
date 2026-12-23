@@ -76,8 +76,8 @@
 .project-grid .hover-zoom { overflow: hidden; }
 .project-grid .hover-zoom a { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  .project-grid .card-img-top { transition: transform .25s ease; }
-  .project-grid .hover-zoom a:is(:hover, :focus-visible) img { transform: scale(1.07); }
+  .project-grid .card-img-top { transition: transform 1.5s ease; }
+  .project-grid .hover-zoom a:is(:hover, :focus-visible) img { transform: scale(1.1); }
 }
 .project-grid .card-title { margin-block: 0 .4rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1.25rem; }
 .project-grid .badge {

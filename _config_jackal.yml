@@ -5,9 +5,9 @@ url: https://app.lizardbyte.dev
 theme: jekyll-theme-jackal
 timezone: America/New_York
 permalink: /:year-:month-:day-:title/
-paginate: 5
+paginate: 10
 paginate_path: /blog/page:num/
-excerpt_length: 50
+excerpt_length: 32
 rss-description: LizardByte
 future: true
 
