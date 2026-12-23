@@ -41,6 +41,19 @@ js:
   </div>
   <output id="project-status" aria-live="polite"
           for="project-organization project-search">Loading projects&hellip;</output>
+  <template id="project-links">
+    <div class="project-card-links">
+      <a class="nav-link project-nav-link project-repository" target="_blank" rel="noopener" aria-label="View repository on GitHub">
+        <svg aria-hidden="true"><use href="{{ '/assets/jackal/social.svg' | relative_url }}#github"></use></svg>
+      </a>
+      <a class="nav-link project-nav-link project-stars crowdin-ignore" target="_blank" rel="noopener">
+        {% include jackal/icon.html name="star" %}<span></span>
+      </a>
+      <a class="nav-link project-nav-link project-forks crowdin-ignore" target="_blank" rel="noopener">
+        {% include jackal/icon.html name="git-fork" %}<span></span>
+      </a>
+    </div>
+  </template>
   <div class="project-grid" id="project-container"></div>
   <a id="archived-projects-link" class="button button-outline disabled" target="_blank"
      rel="noopener noreferrer" aria-disabled="true">Archived projects</a>

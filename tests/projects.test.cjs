@@ -145,8 +145,11 @@ describe('project cards', () => {
         loadScript();
         await flushPromises(20);
         expect(visibleCards()).toHaveLength(3);
-        expect(document.querySelector('.project-nav-link use').getAttribute('href')).toBe('/assets/jackal/social.svg#github');
-        expect(document.querySelector('.project-forks').textContent).toBe('#2');
+        expect(document.querySelector('.project-nav-link use').getAttribute('href')).toContain('/assets/jackal/social.svg');
+        expect(document.querySelector('.project-stars span').textContent).toBe('#20');
+        expect(document.querySelector('.project-forks span').textContent).toBe('#2');
+        expect(document.querySelector('.project-stars').href).toBe('https://star-history.com/#LizardByte/normal');
+        expect(document.querySelector('.project-forks').href).toBe('https://github.com/LizardByte/normal/network/members');
         expect(document.querySelectorAll('.badge.bg-info')).toHaveLength(1);
         expect(document.querySelector('.readthedocs-icon').closest('a').href).toBe('https://docs.lizardbyte.dev/projects/normal');
         expect(document.querySelectorAll('.language-logo')).toHaveLength(2);

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     name: Build with Jackal
-    uses: LizardByte/jackal/.github/workflows/jekyll-build.yml@76abe154dbc8aee3893bd80c38ead8bc8b82e3bd
+    uses: LizardByte/jackal/.github/workflows/jekyll-build.yml@e3051a7eca68ac678c366fbb6ee61346a5f2ed25
     permissions:
       contents: read
     with:
@@ -24,18 +24,6 @@ jobs:
         ${{ github.event_name == 'pull_request'
             && '_config_jackal.yml,_config_jackal_preview.yml' || '_config_jackal.yml' }}
       upload_pages: true
-
-  preview:
-    name: Post the preview command
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id
-    needs: build
-    uses: LizardByte/jackal/.github/workflows/jekyll-preview-comment.yml@76abe154dbc8aee3893bd80c38ead8bc8b82e3bd
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: write
 
   deploy:
     name: Deploy to GitHub Pages

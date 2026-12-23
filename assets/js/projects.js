@@ -156,44 +156,21 @@ function loadCommitActivity(repo, card_footer) {
 }
 
 function createRepoDataRow(repo, card_footer) {
-    let repo_data_row = document.createElement("div")
-    repo_data_row.className = "project-card-links"
+    const template = document.getElementById("project-links")
+    const repo_data_row = template.content.firstElementChild.cloneNode(true)
+    repo_data_row.querySelector(".project-repository").href = repo.html_url
+
+    const stars = repo_data_row.querySelector(".project-stars")
+    stars.href = `https://star-history.com/#${repo.full_name}`
+    stars.querySelector("span").textContent = globalThis.formatNumber(repo.stargazers_count)
+    stars.setAttribute("aria-label", `Star history (${repo.stargazers_count} stars)`)
+
+    const forks = repo_data_row.querySelector(".project-forks")
+    forks.href = `https://github.com/${repo.full_name}/network/members`
+    forks.querySelector("span").textContent = globalThis.formatNumber(repo.forks)
+    forks.setAttribute("aria-label", `View forks (${repo.forks})`)
+
     card_footer.appendChild(repo_data_row)
-
-    let github_link = document.createElement("a")
-    github_link.className = "nav-link project-nav-link ms-3"
-    github_link.href = repo['html_url']
-    github_link.target = "_blank"
-    repo_data_row.appendChild(github_link)
-
-    github_link.setAttribute("aria-label", "View repository on GitHub")
-    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg")
-    const symbol = document.createElementNS(icon.namespaceURI, "use")
-    symbol.setAttribute("href", "/assets/jackal/social.svg#github")
-    icon.setAttribute("aria-hidden", "true")
-    icon.appendChild(symbol)
-    github_link.appendChild(icon)
-
-    let star_link = document.createElement("a")
-    star_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
-    star_link.href = `https://star-history.com/#${repo['full_name']}`
-    star_link.target = "_blank"
-    star_link.textContent = globalThis.formatNumber(repo['stargazers_count'])
-    repo_data_row.appendChild(star_link)
-
-    star_link.prepend("★ ")
-    star_link.setAttribute("aria-label", "Star history")
-
-    let fork_link = document.createElement("a")
-    fork_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
-    fork_link.href = `https://github.com/${repo['full_name']}/network/members`
-    fork_link.target = "_blank"
-    fork_link.textContent = globalThis.formatNumber(repo['forks'])
-    repo_data_row.appendChild(fork_link)
-
-    fork_link.classList.add("project-forks")
-    fork_link.setAttribute("aria-label", "View forks")
-
     return repo_data_row
 }
 

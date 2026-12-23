@@ -53,7 +53,6 @@
 .jackal-main .list-unstyled { list-style: none; padding-inline: 0; }
 .jackal-main .text-center { text-align: center; }
 .jackal-main .badge { display: inline-block; border-radius: .3rem; padding: .15rem .4rem; margin: .15rem; font-size: .8rem; }
-.jackal-main [data-lucide], .jackal-main .lucide { width: 1em; height: 1em; vertical-align: -.1em; }
 .jackal-main dialog {
   max-width: min(50rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
@@ -90,14 +89,8 @@
 .project-card-links, .project-grid .card-group { display: flex; align-items: center; flex-wrap: wrap; margin-top: .8rem; }
 .project-grid .nav-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--jackal-ink); }
 .project-grid .nav-link:hover { color: var(--jackal-accent); }
-.project-grid .nav-link svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
-.project-grid .project-forks::before {
-  content: "";
-  width: 1.1rem;
-  height: 1.1rem;
-  background: currentColor;
-  mask: url("../img/icons/fork.svg") center / contain no-repeat;
-}
+.project-grid .nav-link svg { width: 1.3rem; height: 1.3rem; }
+.project-grid .project-repository svg { fill: currentColor; }
 [data-theme="dark"] .project-grid .readthedocs-icon { filter: brightness(0) invert(1); }
 [data-theme="light"] .project-grid .language-logo { filter: drop-shadow(0 1px 2px #0006); }
 

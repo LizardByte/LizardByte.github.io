@@ -22,7 +22,7 @@ js:
     <div class="container">
         <header class="gamepad-tester-header mx-auto">
             <div class="gamepad-kicker mb-2">
-                <i data-lucide="gamepad-2" aria-hidden="true"></i>
+                {% include jackal/icon.html name="gamepad-2" %}
                 Browser controller diagnostics
             </div>
             <h1 class="display-6 fw-bolder">Gamepad Tester</h1>
@@ -32,13 +32,13 @@ js:
                 <output id="gamepad-status-message" aria-live="polite">No gamepad detected. Connect a gamepad and press any button.</output>
             </div>
             <p class="gamepad-privacy-note text-muted mb-0">
-                <i data-lucide="lock" aria-hidden="true"></i>
+                {% include jackal/icon.html name="lock" %}
                 Input data stays in your browser.
             </p>
         </header>
 
         <div id="firefox-switch-warning" class="gamepad-browser-warning gamepad-inline-notice" aria-live="polite" hidden>
-            <i data-lucide="triangle-alert" aria-hidden="true"></i>
+            {% include jackal/icon.html name="triangle-alert" %}
             <span>
                 Firefox versions before 155 can report incorrect buttons and axes for Nintendo Switch controllers.
                 Update to Firefox 155 or later, or use another current browser.
@@ -176,16 +176,16 @@ js:
 
                         <div class="d-flex gap-2" id="vibration-buttons">
                             <button id="vibrate-btn" class="btn btn-primary flex-grow-1">
-                                <i data-lucide="wave-square" aria-hidden="true"></i>Vibrate
+                                {% include jackal/icon.html name="vibrate" %}Vibrate
                             </button>
                             <button id="stop-vibration-btn" class="btn btn-outline-danger">
-                                <i data-lucide="stop" aria-hidden="true"></i>Stop
+                                {% include jackal/icon.html name="square" %}Stop
                             </button>
                         </div>
 
                         <div id="vibration-unsupported" class="d-none">
                             <div class="gamepad-inline-notice">
-                                <i data-lucide="info-circle" aria-hidden="true"></i>
+                                {% include jackal/icon.html name="info" %}
                                 Vibration is not available for this controller or browser.
                             </div>
                         </div>
@@ -200,7 +200,7 @@ js:
                             <span class="gamepad-panel-eyebrow">Technical information</span>
                             <span class="h5 d-block mb-0">Controller details</span>
                         </span>
-                        <span class="gamepad-details-action text-muted">Show details <i data-lucide="chevron-down" aria-hidden="true"></i></span>
+                        <span class="gamepad-details-action text-muted">Show details {% include jackal/icon.html name="chevron-down" %}</span>
                     </summary>
                     <div class="gamepad-panel-body">
                         <div class="gamepad-details-grid mb-0">

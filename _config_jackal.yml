@@ -47,7 +47,7 @@ defaults:
 
 jackal:
   name: LizardByte
-  icon_include: action-icon.html
+  icon_library: lucide
   copyright: LizardByte
   feed: /feed.xml
   search: /search/
@@ -66,8 +66,6 @@ jackal:
   scripts:
     - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/crowdin.js
     - /assets/js/crowdin-init.js
-    - https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js
-    - /assets/js/lucide-init.js
   nav:
     - label: Donate
       items:

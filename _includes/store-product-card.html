@@ -38,7 +38,7 @@
                     <ul class="store-product-features">
                         {% for feature in product.features %}
                             <li>
-                                <i data-lucide="circle-check" aria-hidden="true"></i>
+                                {% include jackal/icon.html name="circle-check" %}
                                 <span>{{ feature }}</span>
                             </li>
                         {% endfor %}
@@ -60,7 +60,7 @@
 
                 {% if product.price_note %}
                     <p class="store-product-price-note">
-                        <i data-lucide="monitor" aria-hidden="true"></i>
+                        {% include jackal/icon.html name="monitor" %}
                         {{ product.price_note }}
                     </p>
                 {% endif %}
@@ -75,7 +75,7 @@
                                 rel="noopener"
                             {% endif %}
                         >
-                            {% if offer.icon %}<i data-lucide="{{ offer.icon }}" aria-hidden="true"></i>{% endif %}
+                            {% if offer.icon %}{% include jackal/icon.html name=offer.icon %}{% endif %}
                             {{ offer.label }}
                             <span class="jackal-visually-hidden">
                                 for {{ product.name }}{% if offer.store %} from {{ offer.store }}{% endif %}
@@ -92,7 +92,7 @@
                 {% for offer in product.offers %}
                     {% if offer.store %}
                         <p class="store-product-seller">
-                            <i data-lucide="lock" aria-hidden="true"></i>
+                            {% include jackal/icon.html name="lock" %}
                             Checkout provided by {{ offer.store }}
                         </p>
                     {% endif %}
