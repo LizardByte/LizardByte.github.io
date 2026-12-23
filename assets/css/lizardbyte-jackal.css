@@ -15,7 +15,7 @@
   margin-block: 1rem;
 }
 .project-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-.project-grid,
+.project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 #issues-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .project-filters :is(select, input) {
   display: block;
