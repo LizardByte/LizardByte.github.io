@@ -3,12 +3,10 @@ layout: post
 title: Sunshine now has Alpine Linux packages
 subtitle: Official APKs for x86_64 and aarch64
 cover_fit: contain
-cover-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Sunshine_624x312.png
-thumbnail-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Sunshine_624x312.png
-share-img: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Sunshine_624x312.png
-gh-repo: LizardByte/Sunshine
-gh-badge: [follow, star]
-readtime: true
+cover: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Sunshine_624x312.png
+github_repository: LizardByte/Sunshine
+github_badges: [follow, stars]
+reading_time: true
 tags: [announcements, alpine, linux, Sunshine]
 comments: true
 authors:

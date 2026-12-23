@@ -2,9 +2,9 @@
 layout: post
 title: Project identities under LizardByte
 subtitle: Dedicated organizations for Sunshine, Themerr, and Koko
-gh-repo: LizardByte/LizardByte.github.io
-gh-badge: [follow, star]
-readtime: true
+github_repository: LizardByte/LizardByte.github.io
+github_badges: [follow, stars]
+reading_time: true
 tags: [announcements, LizardByte, Sunshine, Themerr, Koko]
 comments: true
 authors:

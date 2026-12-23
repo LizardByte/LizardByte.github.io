@@ -1,7 +1,7 @@
 ---
 title: Terms
 layout: page
-css:
+styles:
   - /assets/css/hide-heading.css
 ---
 

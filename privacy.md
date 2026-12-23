@@ -1,7 +1,7 @@
 ---
 title: Privacy
 layout: page
-css:
+styles:
   - /assets/css/hide-heading.css
 ---
 
