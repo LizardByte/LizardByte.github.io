@@ -5,9 +5,15 @@ subtitle: One theme song manager for Plex and Jellyfin
 cover_fit: contain
 cover: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Themerr_624x312.png
 github_repository: LizardByte/Themerr
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [announcements, Themerr, Plex, Jellyfin]
+tags:
+  - announcements
+  - Themerr
+  - Plex
+  - Jellyfin
 comments: true
 authors:
   - github: ReenigneArcher

@@ -3,9 +3,16 @@ layout: post
 title: Signing Git Commits in Windows
 subtitle: How to sign your Git commits in Windows using GPG and Kleopatra
 github_repository: LizardByte/LizardByte.github.io
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [dev, git, github, guide, windows]
+tags:
+  - dev
+  - git
+  - github
+  - guide
+  - windows
 comments: true
 authors:
   - github: ReenigneArcher

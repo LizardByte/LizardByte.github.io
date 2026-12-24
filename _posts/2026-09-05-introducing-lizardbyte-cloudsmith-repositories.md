@@ -6,9 +6,15 @@ cover: /assets/img/banners/cloudsmith-banner.png
 thumbnail: /assets/img/banners/cloudsmith.png
 share_image: /assets/img/banners/cloudsmith.png
 github_repository: LizardByte/Sunshine
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [announcements, cloudsmith, linux, Sunshine]
+tags:
+  - announcements
+  - cloudsmith
+  - linux
+  - Sunshine
 comments: true
 authors:
   - github: ReenigneArcher

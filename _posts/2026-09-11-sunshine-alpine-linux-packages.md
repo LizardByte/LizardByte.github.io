@@ -5,9 +5,15 @@ subtitle: Official APKs for x86_64 and aarch64
 cover_fit: contain
 cover: https://app.lizardbyte.dev/dashboard/github/openGraphImages/Sunshine_624x312.png
 github_repository: LizardByte/Sunshine
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [announcements, alpine, linux, Sunshine]
+tags:
+  - announcements
+  - alpine
+  - linux
+  - Sunshine
 comments: true
 authors:
   - github: ReenigneArcher

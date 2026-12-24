@@ -2,9 +2,15 @@
 layout: post
 title: Remote SSH Headless Sunshine Setup
 github_repository: LizardByte/LizardByte.github.io
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [community-guide, community-guide-sunshine, linux, sunshine]
+tags:
+  - community-guide
+  - community-guide-sunshine
+  - linux
+  - sunshine
 comments: true
 authors:
   - github: e-dong

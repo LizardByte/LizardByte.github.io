@@ -47,7 +47,16 @@ defaults:
 jackal:
   name: LizardByte
   icon_library: lucide
-  keywords: [LizardByte, Sunshine, Moonlight, self-hosted, gamestreaming, gamestream, game, streaming, media server]
+  keywords:
+    - LizardByte
+    - Sunshine
+    - Moonlight
+    - self-hosted
+    - gamestreaming
+    - gamestream
+    - game
+    - streaming
+    - media server
   theme_color: "#05FF3B"
   twitter_creator: LizardByteDev
   code:
@@ -68,7 +77,11 @@ jackal:
   search_mode: overlay
   tags: /tags/
   share: true
-  share_platforms: [x, facebook, linkedin, reddit]
+  share_platforms:
+    - x
+    - facebook
+    - linkedin
+    - reddit
   styles:
     - /assets/css/notices.css
   analytics: G-SSW90X5YZX

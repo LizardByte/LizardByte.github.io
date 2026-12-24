@@ -4,9 +4,15 @@ title: Introducing libvirtualhid and Virtual HID Driver
 subtitle: A simpler, more capable input system for Sunshine
 cover: https://app.lizardbyte.dev/libvirtualhid/assets/img/banners/libvirtualhid.jpeg
 github_repository: LizardByte/libvirtualhid
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [announcements, Sunshine, libvirtualhid, virtual-input]
+tags:
+  - announcements
+  - Sunshine
+  - libvirtualhid
+  - virtual-input
 comments: true
 authors:
   - github: ReenigneArcher

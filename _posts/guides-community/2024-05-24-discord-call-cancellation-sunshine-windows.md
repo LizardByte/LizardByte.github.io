@@ -3,9 +3,16 @@ layout: post
 title: Discord Call Cancellation in Sunshine on Windows
 subtitle: Cancel Discord call audio with Voicemeeter (Standard)
 github_repository: LizardByte/LizardByte.github.io
-github_badges: [follow, stars]
+github_badges:
+  - follow
+  - stars
 reading_time: true
-tags: [community-guide, community-guide-sunshine, windows, sunshine, discord]
+tags:
+  - community-guide
+  - community-guide-sunshine
+  - windows
+  - sunshine
+  - discord
 comments: true
 authors:
   - github: BeeLeDev

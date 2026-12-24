@@ -4,8 +4,10 @@ permissions: {}
 
 on:
   workflow_run:
-    workflows: ["Jekyll CI"]
-    types: [completed]
+    workflows:
+      - "Jekyll CI"
+    types:
+      - completed
 
 jobs:
   comment:
