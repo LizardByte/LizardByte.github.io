@@ -1,3 +1,12 @@
+---
+---
+@use "circular-progress";
+
+.gamepad-tester {
+  --circular-progress-border: var(--jackal-border);
+  --circular-progress-bg: var(--jackal-muted-surface);
+}
+
 .gamepad-tester .container {
   max-width: 82rem;
 }
@@ -12,7 +21,7 @@
 }
 
 #gamepad-info {
-  margin-top: 0;
+  margin-top: 1rem;
 }
 
 .gamepad-kicker,
@@ -179,6 +188,7 @@
 }
 
 .gamepad-selector-name {
+  display: block;
   font-size: 0.9rem;
   font-weight: 700;
   overflow: hidden;
@@ -194,9 +204,9 @@
 }
 
 .gamepad-selector-active {
-  background-color: var(--bs-primary);
+  background-color: var(--jackal-accent);
   border-radius: 999px;
-  color: #fff;
+  color: var(--jackal-paper);
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.2rem 0.45rem;
@@ -434,14 +444,29 @@
 }
 
 /* Stick visualization */
+.gamepad-sticks {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+
 .stick-circle {
+  aspect-ratio: 1;
+  max-width: 100%;
+  position: relative;
   border: 2px solid var(--navbar-border-col);
   border-radius: 50%;
   background-color: var(--footer-col);
   background-image: radial-gradient(circle, transparent 0 24%, var(--navbar-border-col) 25% 26%, transparent 27%);
-  height: 8rem;
   overflow: hidden;
   width: 8rem;
+}
+
+.stick-position,
+.stick-line-vertical,
+.stick-line-horizontal {
+  position: absolute;
 }
 
 .stick-position {
@@ -524,6 +549,32 @@
   margin-bottom: 0.35rem;
 }
 
+.gamepad-range-control input {
+  accent-color: var(--jackal-accent);
+  display: block;
+  margin: 0;
+  width: 100%;
+}
+
+#vibration-buttons:not([hidden]) {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#vibration-buttons .btn {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+#vibrate-btn {
+  background-color: var(--jackal-accent);
+  color: var(--jackal-paper);
+  flex: 1;
+}
+
 .gamepad-range-control output,
 .gamepad-range-control label > span {
   color: var(--footer-text-col);
@@ -580,6 +631,11 @@
   border-bottom: 1px solid var(--navbar-border-col);
 }
 
+.gamepad-device-details .h5 {
+  display: block;
+  font-weight: 700;
+}
+
 .gamepad-details-action {
   align-items: center;
   display: inline-flex;
@@ -588,11 +644,11 @@
   white-space: nowrap;
 }
 
-.gamepad-details-action i {
+.gamepad-details-action .jackal-icon {
   transition: transform 150ms ease;
 }
 
-.gamepad-device-details[open] .gamepad-details-action i {
+.gamepad-device-details[open] .gamepad-details-action .jackal-icon {
   transform: rotate(180deg);
 }
 
@@ -603,6 +659,7 @@
 }
 
 .gamepad-detail {
+  margin: 0;
   background-color: var(--footer-col);
   border: 1px solid var(--navbar-border-col);
   border-radius: 0.65rem;
@@ -626,12 +683,18 @@
   cursor: text;
   font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 0;
+  margin: 0;
   overflow-wrap: anywhere;
   user-select: text;
 }
 
 /* Fit the complete tester workspace into a typical desktop viewport. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #gamepad-info {
+    grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+  }
+}
+
 @media (min-width: 1200px) {
   .gamepad-tester.has-gamepad {
     padding-bottom: 1.25rem;
@@ -833,7 +896,6 @@
   }
 
   .gamepad-tester.has-gamepad .stick-circle {
-    height: 5.75rem;
     width: 5.75rem;
   }
 
@@ -929,7 +991,6 @@
   }
 
   .stick-circle {
-    height: 6.75rem;
     width: 6.75rem;
   }
 }

@@ -124,10 +124,9 @@ document.addEventListener('DOMContentLoaded', function() {
             gamepadInfoSection.style.removeProperty('display');
 
             gamepadIndices.forEach(index => {
-                const card = document.createElement('button');
-                card.className = 'gamepad-selector-card';
+                const template = document.getElementById('gamepad-card');
+                const card = template.content.firstElementChild.cloneNode(true);
                 card.dataset.index = index;
-                card.type = 'button';
 
                 const isActive = activeGamepadIndex !== null && Number.parseInt(index) === activeGamepadIndex;
                 card.setAttribute('aria-pressed', isActive.toString());
@@ -136,14 +135,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const typeInfo = gamepadHelper.getGamepadInfo(gamepadInfo.id);
                 card.setAttribute('aria-label', `${isActive ? 'Active controller' : 'Select controller'}: ${typeInfo.name}`);
 
-                card.innerHTML = `
-                    <span class="gamepad-selector-icon" aria-hidden="true"><i class="fas fa-gamepad"></i></span>
-                    <span>
-                        <span class="gamepad-selector-name">${typeInfo.name}</span>
-                        <span class="gamepad-selector-meta">Index ${index} · ${gamepadInfo.buttons.length} buttons · ${gamepadInfo.axes.length} axes</span>
-                    </span>
-                    ${isActive ? '<span class="gamepad-selector-active">Active</span>' : '<span></span>'}
-                `;
+                card.querySelector('.gamepad-selector-name').textContent = typeInfo.name;
+                card.querySelector('.gamepad-selector-meta').textContent =
+                    `Index ${index} · ${gamepadInfo.buttons.length} buttons · ${gamepadInfo.axes.length} axes`;
+                card.querySelector('.gamepad-selector-active').hidden = !isActive;
 
                 gamepadSelector.appendChild(card);
             });
@@ -297,8 +292,13 @@ document.addEventListener('DOMContentLoaded', function() {
         updateVibrationControls(vibrationCapabilities);
     }
 
-    // Update vibration controls based on device capabilities
-    function updateVibrationControls(vibrationCapabilities) {
+    // Only rebuild the controls when the selected device's capabilities change.
+    let currentVibrationType;
+    function updateVibrationControls({ supported, type }) {
+        const nextType = supported ? type : null;
+        if (nextType === currentVibrationType) return;
+        currentVibrationType = nextType;
+
         const vibrationStatus = document.getElementById('vibration-status');
         const dualRumbleControls = document.getElementById('dual-rumble-controls');
         const simpleVibrationControls = document.getElementById('simple-vibration-controls');
@@ -306,16 +306,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const vibrationButtons = document.getElementById('vibration-buttons');
         const vibrationUnsupported = document.getElementById('vibration-unsupported');
 
-        // Hide all controls first
-        dualRumbleControls.classList.add('d-none');
-        simpleVibrationControls.classList.add('d-none');
-        vibrationDurationControls.classList.add('d-none');
-        vibrationButtons.classList.add('d-none');
-        vibrationUnsupported.classList.add('d-none');
+        dualRumbleControls.hidden = !supported || type !== 'dual-rumble';
+        simpleVibrationControls.hidden = !supported || type === 'dual-rumble';
+        vibrationDurationControls.hidden = !supported;
+        vibrationButtons.hidden = !supported;
+        vibrationUnsupported.hidden = supported;
 
-        if (!vibrationCapabilities.supported) {
+        if (!supported) {
             vibrationStatus.textContent = '';
-            vibrationUnsupported.classList.remove('d-none');
             return;
         }
 
@@ -326,20 +324,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const capabilityType = document.createElement('span');
         capabilityType.className = 'gamepad-capability-type';
-        capabilityType.textContent = vibrationCapabilities.type;
+        capabilityType.textContent = type;
 
         vibrationStatus.replaceChildren(capabilityBadge, capabilityType);
-        vibrationButtons.classList.remove('d-none');
-
-        // Show appropriate controls based on an actuator type
-        if (vibrationCapabilities.type === 'dual-rumble') {
-            dualRumbleControls.classList.remove('d-none');
-        } else {
-            simpleVibrationControls.classList.remove('d-none');
-        }
-
-        // Show duration controls for all types
-        vibrationDurationControls.classList.remove('d-none');
     }
 
     // Update button UI states
@@ -447,21 +434,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Update raw data display
-    function updateRawData(gamepad) {
-        const rawDataElement = document.getElementById('raw-data');
-
-        const buttons = Array.from(gamepad.buttons).map((button, index) => {
-            return `Button ${index}: { pressed: ${button.pressed}, value: ${button.value.toFixed(2)} }`;
-        });
-
-        const axes = Array.from(gamepad.axes).map((axis, index) => {
-            return `Axis ${index}: ${axis.toFixed(2)}`;
-        });
-
-        rawDataElement.textContent = `Gamepad: ${gamepad.id}\nType: ${gamepadHelper.detectControllerType(gamepad.id)}\n\nButtons:\n${buttons.join('\n')}\n\nAxes:\n${axes.join('\n')}`;
-    }
-
     // Event listeners for vibration controls
     document.getElementById('vibration-weak').addEventListener('input', function() {
         document.getElementById('weak-value').textContent = this.value;
@@ -548,7 +520,6 @@ document.addEventListener('DOMContentLoaded', function() {
             updateButtons(gamepad);
             gamepadVisualizer.update(gamepad);
             updateAxes(gamepad);
-            updateRawData(gamepad);
         }
 
         animationFrameId = requestAnimationFrame(gamepadLoop);
