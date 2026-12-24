@@ -1,8 +1,7 @@
 ---
 title: Privacy
 layout: page
-css:
-  - /assets/css/hide-heading.css
+hide_title: true
 ---
 
 <!-- This privacy was generated using https://privacytermsgenerator.com -->

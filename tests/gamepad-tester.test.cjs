@@ -1,5 +1,7 @@
 /** @jest-environment jsdom */
 
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { afterEach, expect, test } = require('@jest/globals');
 
 function captureDomReady() {
@@ -16,6 +18,8 @@ function captureDomReady() {
 }
 
 function gamepadFixture() {
+    const page = readFileSync(join(__dirname, '../gamepad-tester.html'), 'utf8');
+    const [cardTemplate] = page.match(/<template id="gamepad-card">[\s\S]*?<\/template>/);
     const infoIds = [
         'gamepad-id',
         'gamepad-index',
@@ -28,6 +32,7 @@ function gamepadFixture() {
     ];
     document.body.innerHTML = `
         <div id="GamepadTester"></div>
+        ${cardTemplate}
         <div id="gamepad-selector-container"><div id="gamepad-selector"></div></div>
         <div id="gamepad-info"></div>
         <div id="gamepad-status"><span id="gamepad-status-message"></span></div>
@@ -50,7 +55,6 @@ function gamepadFixture() {
         <button id="stop-vibration-btn"></button>
         <div id="left-stick"><span id="left-stick-position"></span></div>
         <div id="right-stick"><span id="right-stick-position"></span></div>
-        <pre id="raw-data"></pre>
     `;
     for (const identifier of ['left-stick', 'right-stick']) {
         const parent = document.getElementById(identifier);
@@ -169,9 +173,9 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
         colorScheme: 'Black',
     });
     mutationCallback([
-        { attributeName: 'data-bs-theme', type: 'childList' },
+        { attributeName: 'data-theme', type: 'childList' },
         { attributeName: 'class', type: 'attributes' },
-        { attributeName: 'data-bs-theme', type: 'attributes' },
+        { attributeName: 'data-theme', type: 'attributes' },
     ]);
     document.getElementById('gamepad-selector').click();
     document.getElementById('vibrate-btn').click();
@@ -199,16 +203,19 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
     expect(document.getElementById('axis-progress-0').classList.contains('is-negative')).toBe(true);
     expect(document.getElementById('axis-progress-2').classList.contains('is-positive')).toBe(true);
     expect(document.getElementById('axis-progress-1').classList.contains('is-positive')).toBe(false);
-    expect(document.getElementById('raw-data').textContent).toContain('Button 0');
-    expect(document.getElementById('vibration-unsupported').classList.contains('d-none')).toBe(false);
+    expect(document.getElementById('vibration-unsupported').hidden).toBe(false);
+    expect(document.getElementById('dual-rumble-controls').hidden).toBe(true);
+    expect(document.getElementById('simple-vibration-controls').hidden).toBe(true);
+    expect(document.getElementById('vibration-buttons').hidden).toBe(true);
+    expect(document.getElementById('vibration-duration-controls').hidden).toBe(true);
     document.getElementById('vibrate-btn').click();
 
     document.getElementById('button-value-0').remove();
     document.getElementById('axis-value-0').remove();
     animationCallbacks.get(nextAnimationId)();
 
-    document.documentElement.dataset.bsTheme = 'dark';
-    mutationCallback([{ attributeName: 'data-bs-theme', type: 'attributes' }]);
+    document.documentElement.dataset.theme = 'dark';
+    mutationCallback([{ attributeName: 'data-theme', type: 'attributes' }]);
     expect(harness.visualizer.setColorScheme).toHaveBeenCalledWith('White');
 
     for (const [inputId, outputId] of [
@@ -225,7 +232,11 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
 
     harness.setCapabilities({ supported: true, type: 'dual-rumble' });
     animationCallbacks.get(nextAnimationId)();
-    expect(document.getElementById('dual-rumble-controls').classList.contains('d-none')).toBe(false);
+    expect(document.getElementById('dual-rumble-controls').hidden).toBe(false);
+    expect(document.getElementById('simple-vibration-controls').hidden).toBe(true);
+    expect(document.getElementById('vibration-unsupported').hidden).toBe(true);
+    expect(document.getElementById('vibration-buttons').hidden).toBe(false);
+    expect(document.getElementById('vibration-duration-controls').hidden).toBe(false);
     document.getElementById('vibrate-btn').click();
     await flushPromises();
     expect(harness.helper.vibrate).toHaveBeenCalledWith(first, {
@@ -250,7 +261,9 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
         strongMagnitude: 0.6,
         weakMagnitude: 0.6,
     });
-    expect(document.getElementById('simple-vibration-controls').classList.contains('d-none')).toBe(false);
+    expect(document.getElementById('simple-vibration-controls').hidden).toBe(false);
+    expect(document.getElementById('dual-rumble-controls').hidden).toBe(true);
+    expect(document.getElementById('vibration-unsupported').hidden).toBe(true);
 
     document.getElementById('stop-vibration-btn').click();
     await flushPromises();
@@ -272,8 +285,12 @@ test('handles unsupported browsers and complete connected-gamepad interactions',
     const firstCardContent = document.querySelector('.gamepad-selector-card[data-index="0"] span');
     firstCardContent.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(document.querySelector('.gamepad-selector-card[data-index="0"]').getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('.gamepad-selector-card[data-index="0"] .gamepad-selector-active').hidden).toBe(false);
+    expect(document.querySelector('.gamepad-selector-card[data-index="1"] .gamepad-selector-active').hidden).toBe(true);
     globalThis.dispatchEvent(gamepadEvent('gamepaddisconnected', second));
     globalThis.dispatchEvent(gamepadEvent('gamepadconnected', second));
+    expect(document.querySelector('.gamepad-selector-card[data-index="0"] .gamepad-selector-active').hidden).toBe(true);
+    expect(document.querySelector('.gamepad-selector-card[data-index="1"] .gamepad-selector-active').hidden).toBe(false);
     globalThis.dispatchEvent(gamepadEvent('gamepaddisconnected', second));
     expect(document.getElementById('firefox-switch-warning').hidden).toBe(true);
     globalThis.dispatchEvent(gamepadEvent('gamepaddisconnected', first));

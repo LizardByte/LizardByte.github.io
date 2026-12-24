@@ -2,13 +2,19 @@
 layout: post
 title: Introducing LizardByte's Cloudsmith repositories
 subtitle: An easier way to install and update Sunshine on Linux
-cover-img: /assets/img/banners/cloudsmith-banner.png
-thumbnail-img: /assets/img/banners/cloudsmith.png
-share-img: /assets/img/banners/cloudsmith.png
-gh-repo: LizardByte/Sunshine
-gh-badge: [follow, star]
-readtime: true
-tags: [announcements, cloudsmith, linux, Sunshine]
+cover: /assets/img/banners/cloudsmith-banner.png
+thumbnail: /assets/img/banners/cloudsmith.png
+share_image: /assets/img/banners/cloudsmith.png
+github_repository: LizardByte/Sunshine
+github_badges:
+  - follow
+  - stars
+reading_time: true
+tags:
+  - announcements
+  - cloudsmith
+  - linux
+  - Sunshine
 comments: true
 authors:
   - github: ReenigneArcher

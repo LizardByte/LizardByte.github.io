@@ -2,11 +2,22 @@
 layout: post
 title: Multi-platform C++ development in CLion
 subtitle: How to set up CLion to handle Linux, macOS, and Windows development in a single project
-gh-repo: LizardByte/LizardByte.github.io
-gh-badge: [follow, star]
-readtime: true
-tags: [clion, c++, cpp, cmake, dev, guide, linux, macos, windows]
-thumbnail-img: /assets/img/thumbnails/clion.png
+github_repository: LizardByte/LizardByte.github.io
+github_badges:
+  - follow
+  - stars
+reading_time: true
+tags:
+  - clion
+  - c++
+  - cpp
+  - cmake
+  - dev
+  - guide
+  - linux
+  - macos
+  - windows
+thumbnail: /assets/img/thumbnails/clion.png
 comments: true
 authors:
   - github: ReenigneArcher

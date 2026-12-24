@@ -1,0 +1,140 @@
+:root {
+  --link-col: var(--jackal-accent);
+  --navbar-col: var(--jackal-surface);
+  --navbar-border-col: var(--jackal-border);
+  --footer-col: var(--jackal-muted-surface);
+  --footer-text-col: var(--jackal-muted);
+  --text-col: var(--jackal-ink);
+}
+
+.project-filters,
+.project-grid,
+#issues-container {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.project-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+#issues-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.project-filters :is(select, input) {
+  display: block;
+  width: 100%;
+  padding: .6rem .8rem;
+  border: 1px solid var(--jackal-border);
+  border-radius: .6rem;
+  color: var(--jackal-ink);
+  background: var(--jackal-surface);
+  font: inherit;
+}
+#project-status { color: var(--jackal-muted); }
+#archived-projects-link.disabled { pointer-events: none; opacity: .55; }
+
+:is(.project-grid, #issues-container) .card {
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--jackal-border);
+  border-radius: 1rem;
+  background: var(--jackal-surface);
+}
+:is(.project-grid, #issues-container) .card-body { padding: 1rem; }
+:is(.project-grid, #issues-container) .card-footer { padding: 0 1rem 1rem; }
+.project-grid .card-img-top { display: block; width: 100%; }
+.project-grid .language-logo { width: 1.2rem; height: 1.2rem; margin: .25rem; }
+.project-grid .readthedocs-icon { width: 1.25rem; height: 1.25rem; }
+.project-grid .commit-activity-graph { display: flex; min-height: 1.6rem; align-items: end; gap: .15rem; }
+.project-grid .commit-activity-graph span,
+.project-grid .commit-activity-graph div { flex: 1; }
+.project-grid .commit-bar-empty { background: var(--jackal-muted-surface); }
+.project-grid .commit-bar-active { background: var(--jackal-accent); }
+.project-organization { display: block; color: var(--jackal-muted); font-size: .875rem; }
+
+.jackal-main .text-muted { color: var(--jackal-muted); }
+.jackal-main .list-unstyled { list-style: none; padding-inline: 0; }
+.jackal-main .text-center { text-align: center; }
+.jackal-main .badge { display: inline-block; border-radius: .3rem; padding: .15rem .4rem; margin: .15rem; font-size: .8rem; }
+.jackal-main dialog {
+  max-width: min(50rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--jackal-border);
+  border-radius: 1rem;
+  background: var(--jackal-surface);
+  color: var(--jackal-ink);
+}
+.jackal-main dialog::backdrop { background: #0009; }
+.jackal-dialog-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+.project-card-links { gap: .75rem; }
+.project-card-links .nav-link { margin: 0; }
+.roadmap-card-title { background: none; border: 0; color: inherit; font: inherit; text-align: start; padding: 0; cursor: pointer; }
+.roadmap-card-title:hover { text-decoration: underline; }
+
+.project-grid .card { display: flex; flex-direction: column; }
+.project-grid .card-footer { margin-top: auto; }
+.project-grid .hover-zoom { overflow: hidden; }
+.project-grid .hover-zoom a { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-grid .card-img-top { transition: transform 1.5s ease; }
+  .project-grid .hover-zoom a:is(:hover, :focus-visible) img { transform: scale(1.1); }
+}
+.project-grid .card-title { margin-block: 0 .4rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1.25rem; }
+.project-grid .badge {
+  background: var(--jackal-accent-soft);
+  color: var(--jackal-accent);
+  font-size: .75rem;
+  padding: .16rem .55rem;
+  border-radius: .4rem;
+}
+.project-card-links, .project-grid .card-group { display: flex; align-items: center; flex-wrap: wrap; margin-top: .8rem; }
+.project-grid .nav-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--jackal-ink); }
+.project-grid .nav-link:hover { color: var(--jackal-accent); }
+.project-grid .nav-link svg { width: 1.3rem; height: 1.3rem; }
+.project-grid .project-repository svg { fill: currentColor; }
+[data-theme="dark"] .project-grid .readthedocs-icon { filter: brightness(0) invert(1); }
+[data-theme="light"] .project-grid .language-logo { filter: drop-shadow(0 1px 2px #0006); }
+
+:is(#Roadmap, #issueModal) .d-flex { display: flex; flex-wrap: wrap; gap: .35rem; }
+:is(#Roadmap, #issueModal) .badge { margin: 0; }
+:is(#Roadmap, #issueModal) .gap-1 { margin-top: .5rem; }
+#Roadmap .justify-content-between, #issueModal .justify-content-between { justify-content: space-between; gap: .5rem 1.5rem; }
+#issueModal { width: 50rem; overscroll-behavior: contain; }
+#issueModalLabel { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.25; }
+#issueModalBody .mb-3 { margin-block: 1.25rem; }
+#issueModalBody :is(h1, h2, h3, h4) { margin-block: 1.35em .35em; font-size: 1.15rem; }
+#issueModalBody p + p { margin-block-start: .8rem; }
+#issueModalBody img { max-width: 100%; }
+#issueModalBody pre { overflow-x: auto; }
+#issueModal .jackal-dialog-actions { padding-top: 1rem; border-top: 1px solid var(--jackal-border); }
+html:has(#issueModal[open]) { overflow: hidden; }
+@media (max-width: 44rem), (max-height: 30rem) {
+  #issueModal {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.jackal-card .site-kicker {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  color: var(--jackal-accent);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#Channels h2 { margin-block: 2.75rem 1.25rem; text-align: center; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+#Channels h3 { font-size: 1.4rem; margin: 0; }
+#Channels .jackal-grid { align-items: stretch; }
+#Channels .jackal-card { position: relative; }
+#Channels .jackal-card:hover { border-color: var(--jackal-accent); }
+#Channels h3 a { color: var(--jackal-ink); text-decoration: none; }
+#Channels h3 a:hover, #Channels h3 a:focus-visible { color: var(--jackal-accent); }
+#Channels h3 a::after { content: ""; position: absolute; inset: 0; }

@@ -9,10 +9,20 @@ function applyLabelStyle(labelEl, color) {
 
 document.addEventListener('DOMContentLoaded', function() {
     const issuesList = document.getElementById('issues-container');
-    const issueModal = new bootstrap.Modal(document.getElementById('issueModal'));
+    const issueModal = document.getElementById('issueModal');
     const issueModalBody = document.getElementById('issueModalBody');
     const issueModalLabel = document.getElementById('issueModalLabel');
     const viewOnGithubBtn = document.getElementById('viewOnGithub');
+
+    // Support browsers that don't yet implement dialog closedby="any".
+    issueModal.addEventListener('click', event => {
+        if (event.target !== issueModal) return;
+        const rect = issueModal.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) {
+            issueModal.close();
+        }
+    });
 
     // GitHub API endpoint for your repository's issues
     const apiUrl = 'https://api.github.com/repos/LizardByte/roadmap/issues?state=open&labels=planned&per_page=100';
@@ -56,9 +66,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Issue title
                 const titleEl = document.createElement('h5');
                 titleEl.className = 'card-title mb-3 fw-bolder crowdin-ignore';
-                const titleText = document.createElement('span');
+                const titleText = document.createElement('button');
+                titleText.type = 'button';
                 titleText.textContent = issue.title;
-                titleText.className = 'text-decoration-none';
+                titleText.className = 'roadmap-card-title';
                 titleEl.appendChild(titleText);
 
                 // Issue metadata
@@ -208,6 +219,6 @@ document.addEventListener('DOMContentLoaded', function() {
         issueModalBody.appendChild(modalContent);
 
         // Show modal
-        issueModal.show();
+        issueModal.showModal();
     }
 });

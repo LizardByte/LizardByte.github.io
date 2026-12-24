@@ -1,0 +1,37 @@
+:is(.gamepad-tester, .mouse-tester) {
+  --bs-primary: var(--jackal-accent);
+  --bs-primary-rgb: 64, 173, 96;
+  --bs-secondary-color: var(--jackal-muted);
+  --bs-success: light-dark(#126735, #75d991);
+  --bs-success-rgb: 40, 169, 85;
+  --bs-warning: light-dark(#936000, #ffc857);
+  --bs-warning-rgb: 235, 165, 38;
+  --bs-danger: light-dark(#b93623, #ff968a);
+  --bs-danger-rgb: 214, 80, 60;
+  --bs-info: light-dark(#006c92, #6aceff);
+  --bs-font-monospace: ui-monospace, monospace;
+  --page-col: var(--jackal-paper);
+  --card-primary-bg: var(--jackal-accent-soft);
+  padding-block: 1.5rem;
+}
+:is(.gamepad-tester, .mouse-tester) :is(.mx-auto, .container) { margin-inline: auto; }
+:is(.gamepad-tester, .mouse-tester) h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+:is(.gamepad-tester, .mouse-tester) h3 { font-size: 1rem; }
+:is(.gamepad-tester, .mouse-tester) .small { font-size: .85rem; }
+:is(.gamepad-tester, .mouse-tester) .btn {
+  border: 1px solid var(--jackal-border);
+  border-radius: .5rem;
+  background: var(--jackal-paper);
+  color: var(--jackal-ink);
+  padding: .35rem .7rem;
+  font: inherit;
+}
+:is(.gamepad-tester, .mouse-tester) .btn:hover { border-color: var(--jackal-accent); }
+:is(.gamepad-tester, .mouse-tester) .row { display: grid; gap: 1rem; }
+:is(.gamepad-tester, .mouse-tester) .row > * { min-width: 0; }
+:is(.gamepad-tester, .mouse-tester) .col-12 { grid-column: 1 / -1; }
+:is(.gamepad-tester, .mouse-tester) .h-100 { height: 100%; }
+.mouse-workspace > .flex-column { display: grid; align-content: start; gap: 1rem; }
+@media (min-width: 64rem) {
+  .mouse-workspace { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}

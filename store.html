@@ -1,12 +1,18 @@
 ---
 title: Store
 layout: page
-full-width: true
-after-content: []
-css:
+full_width: true
+search_data: store_products
+intro:
+  eyebrow: LizardByte Store
+  icon: shopping-bag
+  title: Tools built for better streaming
+  description: >-
+    Purchase LizardByte products and help fund continued development across Sunshine and our other
+    open-source projects.
+lightbox: true
+styles:
   - /assets/css/store.css
-js:
-  - /assets/js/store.js
 ---
 
 {% assign products = site.data.store_products %}
@@ -17,29 +23,17 @@ js:
 
 <section class="storefront" id="Storefront">
     <div class="container py-lg-2">
-        <header class="storefront-intro mx-auto mb-4 text-center">
-            <h1 class="storefront-kicker mb-2">
-                <i data-lucide="shopping-bag" aria-hidden="true"></i>
-                LizardByte Store
-            </h1>
-            <h2 class="display-6 fw-bolder mb-3">Tools built for better streaming</h2>
-            <p class="lead text-muted mb-0">
-                Purchase LizardByte products and help fund continued development across Sunshine and our other
-                open-source projects.
-            </p>
-        </header>
-
         <ul class="storefront-assurance list-unstyled" aria-label="Store information">
             <li>
-                <i data-lucide="code" aria-hidden="true"></i>
+                {% include jackal/icon.html name="code" %}
                 <span>Built by LizardByte</span>
             </li>
             <li>
-                <i data-lucide="shield-check" aria-hidden="true"></i>
+                {% include jackal/icon.html name="shield-check" %}
                 <span>Trusted checkout providers</span>
             </li>
             <li>
-                <i data-lucide="life-buoy" aria-hidden="true"></i>
+                {% include jackal/icon.html name="life-buoy" %}
                 <span>Documentation and support</span>
             </li>
         </ul>
@@ -54,7 +48,7 @@ js:
             </div>
         {% else %}
             <div class="storefront-empty">
-                <i data-lucide="package-open" aria-hidden="true"></i>
+                {% include jackal/icon.html name="package-open" %}
                 <h3 class="h4 fw-bold">More products are on the way</h3>
                 <p class="text-muted mb-0">Check back soon for new LizardByte products.</p>
             </div>

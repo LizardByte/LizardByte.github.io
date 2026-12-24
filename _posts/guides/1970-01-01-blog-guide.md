@@ -1,9 +1,11 @@
 ---
 layout: post
 title: Blog Guide
-gh-repo: LizardByte/LizardByte.github.io
-gh-badge: [follow, star]
-readtime: true
+github_repository: LizardByte/LizardByte.github.io
+github_badges:
+  - follow
+  - stars
+reading_time: true
 tags: []
 comments: false
 

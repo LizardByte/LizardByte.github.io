@@ -156,42 +156,21 @@ function loadCommitActivity(repo, card_footer) {
 }
 
 function createRepoDataRow(repo, card_footer) {
-    let repo_data_row = document.createElement("div")
-    repo_data_row.className = "d-flex align-items-center"
+    const template = document.getElementById("project-links")
+    const repo_data_row = template.content.firstElementChild.cloneNode(true)
+    repo_data_row.querySelector(".project-repository").href = repo.html_url
+
+    const stars = repo_data_row.querySelector(".project-stars")
+    stars.href = `https://star-history.com/#${repo.full_name}`
+    stars.querySelector("span").textContent = globalThis.formatNumber(repo.stargazers_count)
+    stars.setAttribute("aria-label", `Star history (${repo.stargazers_count} stars)`)
+
+    const forks = repo_data_row.querySelector(".project-forks")
+    forks.href = `https://github.com/${repo.full_name}/network/members`
+    forks.querySelector("span").textContent = globalThis.formatNumber(repo.forks)
+    forks.setAttribute("aria-label", `View forks (${repo.forks})`)
+
     card_footer.appendChild(repo_data_row)
-
-    let github_link = document.createElement("a")
-    github_link.className = "nav-link project-nav-link ms-3"
-    github_link.href = repo['html_url']
-    github_link.target = "_blank"
-    repo_data_row.appendChild(github_link)
-
-    let github_link_image = document.createElement("i")
-    github_link_image.className = "fa-fw fa-brands fa-github"
-    github_link.prepend(github_link_image)
-
-    let star_link = document.createElement("a")
-    star_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
-    star_link.href = `https://star-history.com/#${repo['full_name']}`
-    star_link.target = "_blank"
-    star_link.textContent = globalThis.formatNumber(repo['stargazers_count'])
-    repo_data_row.appendChild(star_link)
-
-    let star_link_image = document.createElement("i")
-    star_link_image.className = "fa-fw fa-solid fa-star"
-    star_link.prepend(star_link_image)
-
-    let fork_link = document.createElement("a")
-    fork_link.className = "nav-link nav-link-sm project-nav-link ms-3 crowdin-ignore"
-    fork_link.href = `https://github.com/${repo['full_name']}/network/members`
-    fork_link.target = "_blank"
-    fork_link.textContent = globalThis.formatNumber(repo['forks'])
-    repo_data_row.appendChild(fork_link)
-
-    let fork_link_image = document.createElement("i")
-    fork_link_image.className = "fa-fw fa-solid fa-code-fork"
-    fork_link.prepend(fork_link_image)
-
     return repo_data_row
 }
 

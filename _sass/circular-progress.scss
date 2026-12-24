@@ -9,7 +9,8 @@
   width: 4.5rem;
 }
 
-.circular-button:after {
+.circular-button::after {
+  box-sizing: border-box;
   content: "";
   width: 100%;
   height: 100%;

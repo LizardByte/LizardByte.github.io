@@ -28,7 +28,7 @@ async function flushPromises(rounds = 8) {
 function roadmapFixture() {
     document.body.innerHTML = `
         <div id="issues-container">Loading</div>
-        <div id="issueModal"></div>
+        <dialog id="issueModal"></dialog>
         <div id="issueModalBody"></div>
         <div id="issueModalLabel"></div>
         <a id="viewOnGithub"></a>
@@ -45,16 +45,28 @@ function response(body, ok = true, status = 200) {
 
 afterEach(() => {
     document.body.innerHTML = '';
-    delete globalThis.bootstrap;
     delete globalThis.fetch;
     delete globalThis.marked;
     jest.restoreAllMocks();
 });
 
 describe('roadmap', () => {
+    test('closes only for clicks outside the dialog bounds', () => {
+        roadmapFixture();
+        globalThis.fetch = jest.fn().mockResolvedValue(response([]));
+        const modal = document.getElementById('issueModal');
+        modal.close = jest.fn();
+        modal.getBoundingClientRect = () => ({ left: 10, right: 80, top: 10, bottom: 80 });
+        captureDomReady()();
+        modal.appendChild(document.createElement('p')).click();
+        modal.dispatchEvent(new MouseEvent('click', { clientX: 15, clientY: 15 }));
+        expect(modal.close).not.toHaveBeenCalled();
+        modal.dispatchEvent(new MouseEvent('click', { clientX: 15, clientY: 90 }));
+        expect(modal.close).toHaveBeenCalledTimes(1);
+    });
+
     test('renders empty and failed API states', async () => {
         roadmapFixture();
-        globalThis.bootstrap = { Modal: jest.fn(() => ({ show: jest.fn() })) };
         globalThis.fetch = jest.fn().mockResolvedValue(response([]));
         captureDomReady()();
         await flushPromises();
@@ -69,8 +81,8 @@ describe('roadmap', () => {
 
     test('renders issue cards and modal variants safely', async () => {
         roadmapFixture();
-        const modal = { show: jest.fn() };
-        globalThis.bootstrap = { Modal: jest.fn(() => modal) };
+        const modal = document.getElementById('issueModal');
+        modal.showModal = jest.fn();
         globalThis.marked = { parse: jest.fn(body => `<p>${body}</p>`) };
         const issues = [
             {
@@ -120,6 +132,6 @@ describe('roadmap', () => {
         cards[1].dataset.issue = JSON.stringify(issueWithoutLabels);
         cards[1].click();
         expect(document.getElementById('issueModalBody').textContent).not.toContain('Labels:');
-        expect(modal.show).toHaveBeenCalledTimes(3);
+        expect(modal.showModal).toHaveBeenCalledTimes(3);
     });
 });
