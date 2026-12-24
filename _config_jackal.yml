@@ -36,6 +36,7 @@ defaults:
     values:
       layout: post
       comments: true
+      reading_time: true
   - scope:
       path: _posts/releases
       type: posts
@@ -56,8 +57,13 @@ jackal:
   feed: /feed.xml
   feed_description: LizardByte
   feed_excerpt_length: 32
+  date_format: "%B %-d, %Y"
   blog:
     excerpt_length: 32
+    show_authors: true
+    show_reading_time: true
+    show_subtitle: true
+    show_read_more: true
   search: /search/
   search_mode: overlay
   tags: /tags/
