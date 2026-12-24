@@ -27,10 +27,12 @@ scripts:
 </section>
 
 <dialog id="issueModal" closedby="any" aria-labelledby="issueModalLabel">
-    <h2 id="issueModalLabel">Issue details</h2>
+    <div class="jackal-dialog-heading">
+        <h2 id="issueModalLabel">Issue details</h2>
+        {% include jackal/close-button.html dialog=true label="Close issue details" %}
+    </div>
     <div id="issueModalBody"></div>
-    <form method="dialog" class="jackal-dialog-actions">
-        <button class="button button-outline">Close</button>
+    <div class="jackal-dialog-actions">
         <a class="button button-primary" id="viewOnGithub" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-    </form>
+    </div>
 </dialog>

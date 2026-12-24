@@ -24,5 +24,7 @@ test('main navigation and footer use local paths for main site pages', () => {
         Terms: '/terms/',
         Licenses: '/licenses/',
     });
+    expect(links.get('Search')).toBe(config.jackal.search);
+    expect(config.jackal.search).toBe('/search/');
     expect(links.get('GitHub Sponsors')).toBe('https://github.com/sponsors/LizardByte');
 });

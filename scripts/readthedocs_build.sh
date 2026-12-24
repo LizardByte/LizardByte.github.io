@@ -29,18 +29,9 @@ EOF
 fi
 
 source_dir="$PWD"
-jackal_ref=$(sed -nE 's|^[[:space:]]+uses: LizardByte/jackal/\.github/workflows/jekyll-build\.yml@([0-9a-f]{40})([[:space:]].*)?$|\1|p' \
-  .github/workflows/ci.yml)
-if [[ ! "$jackal_ref" =~ ^[0-9a-f]{40}$ ]]; then
-  echo "Expected a Jackal commit pin in .github/workflows/ci.yml" >&2
-  exit 1
-fi
-
 jackal_dir=$(mktemp -d)
 trap 'rm -rf -- "$jackal_dir"' EXIT
-git -C "$jackal_dir" init --quiet
-git -C "$jackal_dir" fetch --quiet --depth 1 https://github.com/LizardByte/jackal.git "$jackal_ref"
-git -C "$jackal_dir" checkout --quiet --detach FETCH_HEAD
+git clone --quiet --depth 1 --branch master https://github.com/LizardByte/jackal.git "$jackal_dir"
 preview_config="$jackal_dir/_config_readthedocs.yml"
 printf 'baseurl: "/%s"\n' "${READTHEDOCS_VERSION}" > "$preview_config"
 

@@ -1,8 +1,7 @@
 ---
 title: Terms
 layout: page
-styles:
-  - /assets/css/hide-heading.css
+hide_title: true
 ---
 
 <!-- This terms and conditions was generated using https://privacytermsgenerator.com -->

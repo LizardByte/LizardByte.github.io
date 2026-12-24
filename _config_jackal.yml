@@ -46,6 +46,12 @@ defaults:
 jackal:
   name: LizardByte
   icon_library: lucide
+  keywords: [LizardByte, Sunshine, Moonlight, self-hosted, gamestreaming, gamestream, game, streaming, media server]
+  theme_color: "#05FF3B"
+  twitter_creator: LizardByteDev
+  code:
+    light: pygments-styles/ayu-light
+    dark: pygments-styles/ayu-dark
   copyright: LizardByte
   feed: /feed.xml
   feed_description: LizardByte
@@ -53,6 +59,7 @@ jackal:
   blog:
     excerpt_length: 32
   search: /search/
+  search_mode: overlay
   tags: /tags/
   share: true
   share_platforms: [x, facebook, linkedin, reddit]
@@ -68,7 +75,7 @@ jackal:
     strict: 1
     reactions_enabled: 1
     input_position: top
-    theme: preferred_color_scheme
+    theme_path: /assets/css/giscus.css
     lang: en
   product:
     palette: forest
