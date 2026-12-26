@@ -6,7 +6,7 @@ let org_name = "LizardByte"
 let base_url = `https://app.${org_name.toLowerCase()}.dev`
 let cache_repo = "dashboard"
 const organizations_url = "https://raw.githubusercontent.com/LizardByte/.github/master/organizations.json"
-let shared_web_url = "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840"
+let shared_web_url = "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1225.182340"
 
 
 function onDocumentReady(callback) {
