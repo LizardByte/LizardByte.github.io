@@ -103,7 +103,7 @@ jackal:
     container: wide
     brand_styles: /assets/css/lizardbyte-jackal.css
   scripts:
-    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/crowdin.js
+    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1225.182340/dist/crowdin.js
     - /assets/js/crowdin-init.js
   nav:
     - label: Donate
