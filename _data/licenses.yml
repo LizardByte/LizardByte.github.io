@@ -1,8 +1,4 @@
 ---
-beautiful-jekyll:
-  name: LizardByte/Beautiful Jekyll Next
-  url: https://github.com/LizardByte/beautiful-jekyll-next/
-  license: MIT
 gamepad-helper:
   name: LizardByte/gamepad-helper
   # renovate: datasource=npm depName=@lizardbyte/gamepad-helper
@@ -15,13 +11,9 @@ shared-web:
   version: '2026.1225.182340'
   url: https://github.com/LizardByte/shared-web/
   license: AGPL-3.0
-bootstrap:
-  name: Bootstrap
-  url: https://getbootstrap.com/
-  license: MIT
-bundler:
-  name: Bundler
-  url: https://bundler.io/
+bootstrap-icons:
+  name: Bootstrap Icons
+  url: https://icons.getbootstrap.com/
   license: MIT
 button-icons:
   name: Button Icons and Controls
@@ -33,23 +25,14 @@ chartjs:
   version: '4.6.4'
   url: https://www.chartjs.org/
   license: MIT
-giscus:
-  name: Giscus
-  url: https://giscus.app/
-  license: MIT
-jekyll:
-  name: Jekyll
-  url: https://jekyllrb.com/
-  license: MIT
-lucide:
-  name: Lucide
-  # renovate: datasource=npm depName=lucide
-  version: '1.94.0'
-  url: https://lucide.dev/
-  license: ISC
 marked:
   name: Marked
   # renovate: datasource=cdnjs depName=marked packageName=marked/lib/marked.umd.min.js versioning=semver
   version: '18.4.4'
   url: https://marked.js.org/
   license: MIT
+simple-icons:
+  name: Simple Icons
+  url: https://simpleicons.org/
+  license: Icon notices
+  license_url: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
