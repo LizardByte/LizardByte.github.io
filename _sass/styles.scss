@@ -219,38 +219,6 @@ table tr:nth-child(2n) {
   background-color: var(--footer-col);
 }
 
-/* License entry styling */
-.list-group {
-  --bs-list-group-bg: var(--navbar-col);
-}
-
-/* License entry styling */
-.license-entry-item {
-  background-color: var(--navbar-col);
-  color: var(--text-col);
-  border-color: var(--navbar-col);
-}
-
-.license-entry-text-muted {
-  color: var(--footer-text-col);
-}
-
-.license-entry-link {
-  color: var(--link-col);
-  text-decoration: none;
-}
-
-.license-entry-link:hover {
-  color: var(--hover-col);
-  text-decoration: underline;
-}
-
-/* License card styling */
-.license-card {
-  background-color: var(--navbar-col);
-  color: var(--text-col);
-}
-
 /* Project card styling */
 .project-card-link {
   color: var(--text-col);

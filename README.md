@@ -65,4 +65,6 @@ their configured paths. See the [Jackal workflow guide](https://github.com/Lizar
 LizardByte LLC makes its original material available under the
 LizardByte Source-Available License 1.0. See `LICENSE` for the terms.
 Separate third-party notices govern the files they identify. The site's
-[licenses and attributions](licenses.html) list its dependencies.
+[licenses and attributions](licenses.html) use Jackal's shared layout.
+Add site-specific dependencies to [the local list](_data/licenses.yml).
+Jackal supplies its own credits and library versions.
