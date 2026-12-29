@@ -13,6 +13,8 @@ shared-web:
   license: AGPL-3.0
 bootstrap-icons:
   name: Bootstrap Icons
+  # renovate: datasource=npm depName=bootstrap-icons versioning=npm
+  version: '1.13.2'
   url: https://icons.getbootstrap.com/
   license: MIT
 button-icons:
@@ -33,6 +35,8 @@ marked:
   license: MIT
 simple-icons:
   name: Simple Icons
+  # renovate: datasource=npm depName=simple-icons versioning=npm
+  version: '16'
   url: https://simpleicons.org/
   license: Icon notices
   license_url: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
