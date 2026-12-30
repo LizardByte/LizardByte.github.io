@@ -40,7 +40,9 @@ function shouldProcessRepo(repo) {
     if (repo['private'] === true) return false;
     if (repo['archived'] === true) return false;
     if (repo['description'] === null) return false;
-    return !(repo['fork'] === true && !repo['topics'].includes("featured-fork"));
+    const topics = repo['topics'] ?? [];
+    if (topics.includes("mirror")) return false;
+    return !(repo['fork'] === true && !topics.includes("featured-fork"));
 }
 
 function projectUrl(repo) {

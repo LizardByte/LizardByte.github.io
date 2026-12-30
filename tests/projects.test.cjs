@@ -110,6 +110,7 @@ describe('project cards', () => {
     test('filters repositories and uses explicit asset paths, stable keys, and pre-transfer docs aliases', async () => {
         const normal = project('normal', {
             homepage: 'https://sunshine.lizardbyte.dev/',
+            topics: ['mirror-tools'],
             dashboard_key: 'former-name',
             dashboard_aliases: ['OldOrg/former-name', 'LizardByte/normal'],
             dashboard_paths: { banner_small: 'github/openGraphImages/former-banner_624x312.png' },
@@ -117,12 +118,14 @@ describe('project cards', () => {
         const featured = project('featured', {
             fork: true, stargazers_count: 10, topics: ['featured-fork'], homepage: 'javascript:alert(1)',
         });
-        const zero = project('zero', { stargazers_count: 5 });
+        const zero = project('zero', { stargazers_count: 5, topics: undefined });
         const skipped = [
             project('archived', { archived: true }),
             project('private', { private: true }),
             project('undocumented', { description: null }),
             project('plain-fork', { fork: true }),
+            project('mirrored-project', { topics: ['mirror'] }),
+            project('mirrored-featured-fork', { fork: true, topics: ['featured-fork', 'mirror'] }),
             project('unregistered', { organization: 'Unknown' }),
         ];
         const docs = {
