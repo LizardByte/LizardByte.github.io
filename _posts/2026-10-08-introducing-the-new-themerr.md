@@ -17,6 +17,8 @@ tags:
 comments: true
 authors:
   - github: ReenigneArcher
+thumbnail: /assets/img/banners/posts/2026-10-08-introducing-the-new-themerr.png
+share_image: /assets/img/banners/posts/2026-10-08-introducing-the-new-themerr.png
 ---
 
 LizardByte now maintains one unified [Themerr](https://github.com/LizardByte/Themerr)! We recently revived

@@ -17,7 +17,8 @@ tags:
   - linux
   - macos
   - windows
-thumbnail: /assets/img/thumbnails/clion.png
+thumbnail: /assets/img/banners/posts/2024-02-01-multi-platform-cpp-development-in-clion.png
+share_image: /assets/img/banners/posts/2024-02-01-multi-platform-cpp-development-in-clion.png
 comments: true
 authors:
   - github: ReenigneArcher

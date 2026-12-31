@@ -68,6 +68,8 @@ editor-tabs:
         ```bash
         sudo vi /usr/share/sddm/scripts/Xsetup
         ```
+thumbnail: /assets/img/banners/posts/2024-10-16-autostart-sunshine-on-boot-without-auto-login.png
+share_image: /assets/img/banners/posts/2024-10-16-autostart-sunshine-on-boot-without-auto-login.png
 ---
 
 {% capture headless_ssh_guide %}

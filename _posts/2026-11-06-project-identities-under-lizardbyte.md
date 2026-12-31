@@ -16,6 +16,8 @@ tags:
 comments: true
 authors:
   - github: ReenigneArcher
+thumbnail: /assets/img/banners/posts/2026-11-06-project-identities-under-lizardbyte.png
+share_image: /assets/img/banners/posts/2026-11-06-project-identities-under-lizardbyte.png
 ---
 
 Sunshine, Themerr, and Koko are getting dedicated GitHub organizations. Each project will have a clearer home
