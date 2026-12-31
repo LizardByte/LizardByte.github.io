@@ -88,6 +88,8 @@ service-tabs:
         ```bash
         sudo rc-service sshd restart
         ```
+thumbnail: /assets/img/banners/posts/2023-09-14-remote-ssh-headless-sunshine-setup.png
+share_image: /assets/img/banners/posts/2023-09-14-remote-ssh-headless-sunshine-setup.png
 ---
 
 This is a guide to setup remote SSH into host to startup X server and Sunshine without physical login and dummy plug.

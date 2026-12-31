@@ -16,6 +16,8 @@ tags:
 comments: true
 authors:
   - github: ReenigneArcher
+thumbnail: /assets/img/banners/posts/2024-12-08-git-commit-signing-in-windows.png
+share_image: /assets/img/banners/posts/2024-12-08-git-commit-signing-in-windows.png
 ---
 
 ## Introduction

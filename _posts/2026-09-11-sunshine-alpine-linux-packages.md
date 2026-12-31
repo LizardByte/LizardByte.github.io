@@ -17,6 +17,8 @@ tags:
 comments: true
 authors:
   - github: ReenigneArcher
+thumbnail: /assets/img/banners/posts/2026-09-11-sunshine-alpine-linux-packages.png
+share_image: /assets/img/banners/posts/2026-09-11-sunshine-alpine-linux-packages.png
 ---
 
 [Sunshine](https://github.com/LizardByte/Sunshine) now provides official Alpine Linux packages for both x86_64 and

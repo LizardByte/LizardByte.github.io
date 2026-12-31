@@ -16,6 +16,8 @@ tags:
 comments: true
 authors:
   - github: BeeLeDev
+thumbnail: /assets/img/banners/posts/2024-05-24-discord-call-cancellation-sunshine-windows.png
+share_image: /assets/img/banners/posts/2024-05-24-discord-call-cancellation-sunshine-windows.png
 ---
 
 ## Voicemeeter Configuration

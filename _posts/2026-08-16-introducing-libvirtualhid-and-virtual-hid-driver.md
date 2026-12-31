@@ -16,6 +16,8 @@ tags:
 comments: true
 authors:
   - github: ReenigneArcher
+thumbnail: /assets/img/banners/posts/2026-08-16-introducing-libvirtualhid-and-virtual-hid-driver.png
+share_image: /assets/img/banners/posts/2026-08-16-introducing-libvirtualhid-and-virtual-hid-driver.png
 ---
 
 Virtual input is the part of Sunshine that turns controls received from Moonlight into button presses, mouse movement,

@@ -40,6 +40,8 @@ indexed-tabs-example:
         response = requests.get('https://google.com')
         print(response.text)
         ```
+thumbnail: /assets/img/banners/posts/1970-01-01-blog-guide.png
+share_image: /assets/img/banners/posts/1970-01-01-blog-guide.png
 ---
 
 ## Admonitions

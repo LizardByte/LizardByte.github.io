@@ -15,6 +15,8 @@ tags:
 comments: true
 authors:
   - github: RickAndTired
+thumbnail: /assets/img/banners/posts/2024-04-18-discord-call-cancellation-sunshine-linux.png
+share_image: /assets/img/banners/posts/2024-04-18-discord-call-cancellation-sunshine-linux.png
 ---
 
 1. Set your normal *Sound Output* volume to 100%
